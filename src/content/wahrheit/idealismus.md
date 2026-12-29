@@ -1,0 +1,4 @@
+---
+titel: Idealismus
+status: leer
+---

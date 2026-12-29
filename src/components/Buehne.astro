@@ -1,0 +1,69 @@
+---
+import { bereiche } from '../data/bereiche';
+import { ebenen, himmel, buehnenCss } from '../data/buehne';
+
+interface Props { zustand: 'start' | (typeof bereiche)[number]['id'] }
+const { zustand } = Astro.props;
+const klassen = (z: string[]) => z.map((n) => `z-${n}`).join(' ');
+/** Halbkreis um das Medaillon (viewBox 300, Medaillon-Radius 88), auf dem der Name läuft */
+const bogen = (seite: 'oben' | 'unten') =>
+  seite === 'oben' ? 'M 50 150 A 100 100 0 1 1 250 150' : 'M 34 150 A 116 116 0 0 0 266 150';
+---
+<style is:inline set:html={buehnenCss}></style>
+<main class="szene" data-zustand={zustand}>
+  <h1 class="nur-vorlesen" aria-live="polite">{bereiche.find((b) => b.id === zustand)?.name ?? 'Die Menschenwissenschaft'}</h1>
+
+  <div class="himmel" aria-hidden="true">
+    {himmel.map((e) => (
+      <picture class:list={['ebene', klassen(e.zustaende)]}>
+        {e.quellen.map((q) => <source media={q.media} srcset={q.srcset} />)}
+        <img src={e.src} srcset={e.srcset} sizes="100vw" alt="" />
+      </picture>
+    ))}
+  </div>
+
+  <div class="rahmen">
+  <div class="buehne">
+    <div class="bilder" aria-hidden="true">
+      {ebenen.map((e) => (
+        <picture id={`e-${e.id}`} class:list={['ebene', `g-${e.gruppe}`, klassen(e.zustaende)]}>
+          {e.quellen.map((q) => <source media={q.media} srcset={q.srcset} />)}
+          <img src={e.src} srcset={e.srcset} sizes="100vw" alt="" fetchpriority={e.zustaende.includes(zustand) ? 'auto' : 'low'} />
+        </picture>
+      ))}
+    </div>
+
+    <p class="titel" aria-hidden="true">Die<br />Menschen<br />wissenschaft<small>nach Rudolf Steiner</small></p>
+
+    {bereiche.map((b) => (
+      <ul class:list={['punkte', `z-${b.id}`]} aria-label={b.name}>
+        {b.punkte.map((p) => (
+          <li>
+            <a id={`p-${b.id}-${p.slug}`} class:list={['punkt', `punkt-${b.id}`]} href={`/${b.id}/${p.slug}/`}>
+              <span class="ziel">
+                {p.bogen && (
+                  <svg class="bogen" viewBox="0 0 300 300" aria-hidden="true">
+                    <path id={`b-${p.slug}`} d={bogen(p.bogen.seite)} fill="none" transform={`rotate(${p.bogen.seite === 'oben' ? p.bogen.winkel : -p.bogen.winkel} 150 150)`} />
+                    <text text-anchor="middle"><textPath href={`#b-${p.slug}`} startOffset="50%">{p.schild}</textPath></text>
+                  </svg>
+                )}
+              </span>
+              <span class="schild">{p.schild}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+
+  <nav class="menue" aria-label="Bereiche">
+    {bereiche.map((b) => (
+      <a href={`/${b.id}/`} data-bereich={b.id} aria-current={b.id === zustand ? 'page' : undefined}>{b.name}</a>
+    ))}
+  </nav>
+  </div>
+</main>
+
+<script>
+  import '../scripts/buehne';
+</script>

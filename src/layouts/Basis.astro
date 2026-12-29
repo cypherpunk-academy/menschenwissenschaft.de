@@ -1,0 +1,21 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '../styles/tokens.css';
+import '../styles/basis.css';
+
+interface Props { titel?: string; beschreibung?: string }
+const SEITE = 'Die Menschenwissenschaft';
+const { titel, beschreibung } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titel ? `${titel} · ${SEITE}` : SEITE}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    <meta name="theme-color" content="#f3eadf" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body><slot /></body>
+</html>

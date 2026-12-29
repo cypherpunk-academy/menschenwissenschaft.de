@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Text from '../layouts/Text.astro';
+import Korpus from '../components/Korpus.astro';
+import { bereiche } from '../data/bereiche';
+
+export async function getStaticPaths() {
+  const texte = await getCollection('texte');
+  const ids = new Set(texte.map((t) => t.id));
+  for (const b of bereiche) for (const p of b.punkte) {
+    if (!ids.has(`${b.id}/${p.slug}`)) throw new Error(`Textdatei fehlt: src/content/${b.id}/${p.slug}.md`);
+  }
+  return texte.map((t) => ({ params: { pfad: t.id.replace(/^seiten\//, '') }, props: { eintrag: t } }));
+}
+const { eintrag } = Astro.props;
+const { Content } = await render(eintrag);
+---
+<Text eintrag={eintrag}>
+  <Content />
+  {eintrag.id === 'impuls/philo-von-freisinn/korpus' && <Korpus />}
+</Text>

@@ -1,0 +1,97 @@
+.szene { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: clip; }
+.himmel { position: absolute; inset: 0; }
+.himmel picture { position: absolute; inset: 0; }
+.himmel img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --verhaeltnis und alle Positionen kommen aus src/data/buehne.ts */
+.szene { --bw: min(100vw, 100svh * var(--verhaeltnis)); }
+.rahmen { position: relative; width: var(--bw); aspect-ratio: var(--verhaeltnis); }
+.buehne { position: absolute; inset: 0; container-type: inline-size; }
+
+.ebene { opacity: 0; visibility: hidden; transition: opacity var(--wechsel) ease, visibility var(--wechsel); }
+.bilder { position: absolute; inset: 0; }
+.bilder .ebene { position: absolute; }
+.bilder img { display: block; width: 100%; height: 100%; }
+.g-medaillons, .g-tierkreis { filter: drop-shadow(0 0 0.25cqw rgb(224 170 50 / 0.6)); }
+.g-kugeln { filter: drop-shadow(0 0 0.6cqw rgb(250 215 120 / 0.9)); }
+
+.titel {
+  position: absolute; margin: 0; text-align: center; color: var(--tinte);
+  font-family: var(--schrift-titel); line-height: 1.08; white-space: nowrap;
+}
+.titel small { display: block; font-size: 0.41em; line-height: 1.5; }
+[data-zustand='evangelium'] .titel { text-shadow: 0 0 0.15em #fff8e0, 0 0 0.15em #fff8e0, 0 0 0.3em #fff8e0; }
+
+.punkte { list-style: none; margin: 0; padding: 0; opacity: 0; visibility: hidden; transition: opacity var(--wechsel) ease, visibility var(--wechsel); }
+.punkt { color: var(--tinte); text-decoration: none; font-family: var(--schrift-titel); }
+.ziel {
+  position: absolute; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%);
+  border-radius: 50%; transition: box-shadow 200ms;
+}
+.schild {
+  position: absolute; padding: 0.35em 0.8em 0.25em; border-radius: 99px; white-space: nowrap; line-height: 1.2;
+  background: rgb(253 240 215 / 0.88); border: 1px solid rgb(191 151 70 / 0.6); box-shadow: var(--goldschatten);
+  transition: background 200ms;
+}
+.punkt:hover .ziel, .punkt:focus-visible .ziel { box-shadow: 0 0 0 3px var(--gold), 0 0 24px 8px rgb(250 215 120 / 0.9); }
+.punkt:hover .schild, .punkt:focus-visible .schild { background: var(--gold); }
+.punkt:focus-visible { outline: none; }
+.punkt:focus-visible .schild { outline: 3px solid var(--tinte); outline-offset: 2px; }
+
+/* Medaillons: im großen Querformat gebogene Schrift, sonst ein Name darunter */
+.bogen { position: absolute; left: 50%; top: 50%; width: 170.5%; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+.bogen text { font: 22px var(--schrift-titel); fill: var(--tinte); }
+.punkt-impuls .schild { position: absolute; opacity: 0; pointer-events: none; font-size: 12px; }
+
+.menue {
+  position: absolute; left: var(--links); top: var(--mitte); width: var(--breite); transform: translateY(-50%); font-size: max(14px, var(--schrift)); z-index: 1; display: flex; flex-direction: column; overflow: hidden;
+  border: 2px solid var(--gold-rand); border-radius: 24px; box-shadow: var(--goldschatten);
+  background: linear-gradient(160deg, rgb(255 246 220 / 0.8), rgb(250 219 178 / 0.8));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.menue a {
+  display: flex; align-items: center; min-height: max(44px, 2.36em); padding: 0.2em 1.2em 0; color: var(--text);
+  font-family: var(--schrift-titel); text-decoration: none; white-space: nowrap;
+}
+.menue a + a { border-top: 1px solid rgb(191 151 70 / 0.35); }
+.menue a:hover { background: rgb(229 187 86 / 0.35); }
+.menue a[aria-current] { background: linear-gradient(#efd07e, #dcab3f); }
+.menue a:focus-visible { outline-offset: -5px; border-radius: 20px; }
+
+/* Name unter dem Medaillon statt gebogener Schrift, wo diese zu klein würde */
+@media (max-aspect-ratio: 1/1) and (max-width: 599px), (min-aspect-ratio: 1/1) and (max-height: 499px) {
+  .bogen { display: none; }
+  .punkt-impuls .schild { opacity: 1; width: max-content; max-width: 112px; padding-inline: 0.5em; white-space: normal; text-align: center; border-radius: 12px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .punkt-wahrheit .schild { padding: 0.2em 0.4em 0.1em; font-size: 12px; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .bogen text { font-size: 23px; }
+  .punkt-wahrheit .schild { font-size: 14px; }
+  .menue { flex-direction: row; font-size: 18px; }
+  .menue a { flex: auto; justify-content: center; padding-inline: 8px; min-height: 52px; }
+  .menue a + a { border-top: 0; border-left: 1px solid rgb(191 151 70 / 0.35); }
+}
+/* Handy hochkant: Bühne in voller Breite, Menü als festes Feld am unteren Rand */
+@media (max-aspect-ratio: 1/1) and (max-width: 599px) {
+  .szene { --bw: 100vw; align-items: start; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .menue {
+    position: fixed; inset: auto 8px calc(8px + env(safe-area-inset-bottom)); width: auto; transform: none;
+    display: grid; grid-template-columns: 1fr 1fr; font-size: 16px;
+  }
+  .menue a { justify-content: center; padding-inline: 4px; }
+  .menue a:nth-child(2) { border-top: 0; }
+  .menue a:nth-child(even) { border-left: 1px solid rgb(191 151 70 / 0.35); }
+}
+/* Handy quer: wenig Höhe, Schilder und Menü schmaler */
+@media (min-aspect-ratio: 1/1) and (max-height: 499px) {
+  .schild { padding-inline: 0.5em; }
+  .punkt-impuls .schild { max-width: none; border-radius: 99px; }
+  .menue { left: 79.5%; width: 19.5%; }
+  .menue a { padding-inline: 0.8em; }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 385px) {
+  .punkt-impuls .schild { max-width: 100px; padding-inline: 0.3em; font-size: 11px; }
+  .punkt-wahrheit .schild { padding-inline: 0.3em; font-size: 11px; }
+}

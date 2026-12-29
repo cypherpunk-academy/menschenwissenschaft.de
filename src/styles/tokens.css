@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Special Elite';
+  src: url('../../design/assets/schrift/SpecialElite-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --papier: #f3eadf;
+  --papier-warm: #fae1b8;
+  --pfirsich: #fadbbc;
+  --flieder: #dcd1d9;
+  --tinte: #1b3468;
+  --text: #2b2320;
+  --gold: #e5bb56;
+  --gold-rand: #bf9746; /* nur für Zierrahmen, zu hell für Schrift */
+  --gold-tief: #7d5a1c;
+
+  --schrift-titel: 'Special Elite', 'Courier New', monospace;
+  --schrift-text: 'Source Serif 4 Variable', Georgia, serif;
+
+  --goldschatten: 0 4px 12px rgb(90 60 20 / 0.3);
+  --wechsel: 600ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --wechsel: 0ms; }
+}

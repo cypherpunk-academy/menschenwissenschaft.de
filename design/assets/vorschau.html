@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menschenwissenschaft – Ebenen-Vorschau</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2b2a2e; font: 14px/1.4 system-ui, sans-serif; color: #eee; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 8px 14px; }
+  select { font: inherit; padding: 4px 6px; }
+  #rahmen { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  #buehne { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; overflow: hidden; background: #f7e9d3; }
+  #buehne img { position: absolute; display: block; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+  #buehne img.an { opacity: 1; }
+  #buehne .glas { position: absolute; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); filter: drop-shadow(0 12px 18px rgba(90,60,20,.35)); }
+  #buehne button { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+  #buehne button:focus-visible { outline: 4px solid #19336b; outline-offset: -8px; border-radius: 20px; }
+  [data-gruppe="medaillons"][src*="elemente"], [data-id^="zeichen-"]:not([data-id*="hell"]) { filter: drop-shadow(0 0 9px rgba(224,170,50,.75)); }
+  [data-gruppe="kugeln"] { filter: drop-shadow(0 0 16px rgba(250,215,120,.9)); }
+  [data-gruppe="schilder"], [data-gruppe="rosen"] { filter: drop-shadow(0 4px 5px rgba(90,60,20,.3)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bewegt [data-gruppe="lichter"] { animation: leuchten 5s ease-in-out infinite alternate; }
+    .bewegt [data-gruppe="rauch"] { animation: steigen 9s ease-in-out infinite alternate; }
+    .bewegt [data-id$="links"][data-gruppe="menschen"] { animation: wiegen 8s ease-in-out infinite alternate; }
+    .bewegt [data-id$="rechts"][data-gruppe="menschen"] { animation: wiegen 8s ease-in-out infinite alternate-reverse; }
+    .bewegt [data-gruppe="blume"], .bewegt [data-gruppe="figur-ziel"] { animation: atmen 7s ease-in-out infinite alternate; }
+    .bewegt [data-id="ringe"] { animation: drehen 240s linear infinite; }
+  }
+  @keyframes leuchten { from { transform: scale(.92); } to { transform: scale(1.1); } }
+  @keyframes steigen { from { transform: translateY(8px); } to { transform: translateY(-14px); } }
+  @keyframes wiegen { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+  @keyframes atmen { from { transform: scale(.99); } to { transform: scale(1.025); } }
+  @keyframes drehen { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <label>Format <select id="format"><option value="auto">automatisch (Fenster)</option></select></label>
+  <label>Zustand <select id="zustand"></select></label>
+  <label><input type="checkbox" id="bewegung" checked> Bewegung</label>
+</header>
+<div id="rahmen"><div id="buehne"></div></div>
+<script src="vorschau-daten.js"></script>
+<script>
+const Z = { start: 'Übersicht', impuls: 'Der Impuls', stroemung: 'Die Strömung', bewegung: 'Die Bewegung', wahrheit: 'Die Wahrheit', evangelium: 'Das Evangelium' };
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
+for (const f in LAYOUT) $('format').add(new Option(f, f));
+for (const z in Z) $('zustand').add(new Option(Z[z], z));
+$('format').value = P.get('format') || 'auto';
+$('zustand').value = P.get('zustand') || 'start';
+if (P.has('ruhig')) $('bewegung').checked = false;
+if (P.has('nur')) document.querySelector('header').style.display = 'none';
+let aktuell = '';
+
+// Formatwahl nach Fenstergröße (CSS-Pixel); lässt sich 1:1 als Media Queries übernehmen.
+function passend() {
+  const w = innerWidth, h = innerHeight;
+  if (w < h) return w < 600 ? 'smartphone-hoch-1170x2532' : 'tablet-hoch-1640x2360';
+  if (h < 500) return 'smartphone-quer-2532x1170';
+  if (w / h < 1.55) return 'tablet-quer-2360x1640';
+  return w * (devicePixelRatio || 1) > 1920 ? 'web-2560x1440' : 'web-1920x1080';
+}
+function zeigen() {
+  const auto = $('format').value === 'auto', name = auto ? passend() : $('format').value, L = LAYOUT[name], B = $('buehne');
+  if (name !== aktuell) {
+    aktuell = name; B.replaceChildren(); B.style.width = L.breite + 'px'; B.style.height = L.hoehe + 'px';
+    for (const e of L.ebenen) {
+      const ort = (n, [x, y, w, h]) => Object.assign(n.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+      if (e.glas) { const g = document.createElement('div'); g.className = 'glas'; ort(g, [e.x, e.y, e.w, e.h]); g.style.borderRadius = Math.min(e.w, e.h) * .11 + 'px'; B.append(g); }
+      const i = new Image(); i.src = e.src; i.alt = ''; i.dataset.id = e.id; i.dataset.gruppe = e.gruppe; i.dataset.z = e.zustaende.join(' '); ort(i, [e.x, e.y, e.w, e.h]); B.append(i);
+      if (e.klick) { const b = document.createElement('button'); b.setAttribute('aria-label', Z[e.klick]); ort(b, e.flaeche); b.onclick = () => { $('zustand').value = $('zustand').value === e.klick ? 'start' : e.klick; zeigen(); }; B.append(b); }
+    }
+  }
+  const R = $('rahmen'), s = Math.min(R.clientWidth / L.breite, R.clientHeight / L.hoehe);
+  B.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  B.classList.toggle('bewegt', $('bewegung').checked);
+  for (const i of B.querySelectorAll('img')) i.classList.toggle('an', i.dataset.z.split(' ').includes($('zustand').value));
+}
+for (const id of ['format', 'zustand', 'bewegung']) $(id).onchange = zeigen;
+addEventListener('resize', zeigen);
+zeigen();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+---
+import korpus from '../data/korpus.json';
+
+type Werk = { titel: string; url: string; autor?: string; zusatz?: string };
+const gruppen: { titel: string; werke: Werk[] }[] = [
+  ...korpus.buecher,
+  { titel: 'Vortragsreihen von Rudolf Steiner', werke: korpus.reihen },
+];
+const jahre: { titel: string; werke: Werk[] }[] = korpus.einzelvortraege;
+---
+{gruppen.map((g) => (
+  <section>
+    <h2>{g.titel}</h2>
+    <ul>
+      {g.werke.map((w) => (
+        <li><a href={w.url}><cite>{w.titel}</cite></a>{w.autor && `, ${w.autor}`}{w.zusatz && ` (${w.zusatz})`}</li>
+      ))}
+    </ul>
+  </section>
+))}
+<section>
+  <h2>Einzelvorträge von Rudolf Steiner</h2>
+  {jahre.map((g) => (
+    <details>
+      <summary>{g.titel} ({g.werke.length})</summary>
+      <ul>
+        {g.werke.map((w) => (
+          <li><a href={w.url}><cite>{w.titel}</cite></a>{w.zusatz && ` (${w.zusatz})`}</li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</section>

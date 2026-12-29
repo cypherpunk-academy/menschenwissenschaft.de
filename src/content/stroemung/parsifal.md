@@ -1,0 +1,4 @@
+---
+titel: Parsifal
+status: leer
+---

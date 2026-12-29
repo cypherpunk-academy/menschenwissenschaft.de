@@ -1,0 +1,20 @@
+{
+  "name": "menschenwissenschaft.de",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "korpus": "node scripts/korpus.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

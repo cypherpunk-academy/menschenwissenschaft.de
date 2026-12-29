@@ -1,0 +1,4 @@
+---
+titel: Monadismus
+status: leer
+---

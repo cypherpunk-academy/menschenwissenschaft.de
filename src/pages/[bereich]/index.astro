@@ -1,0 +1,12 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Buehne from '../../components/Buehne.astro';
+import { bereiche } from '../../data/bereiche';
+import '../../styles/buehne.css';
+
+export function getStaticPaths() {
+  return bereiche.map((b) => ({ params: { bereich: b.id }, props: { bereich: b } }));
+}
+const { bereich } = Astro.props;
+---
+<Basis titel={bereich.name}><Buehne zustand={bereich.id} /></Basis>

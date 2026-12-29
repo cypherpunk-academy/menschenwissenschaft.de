@@ -1,0 +1,4 @@
+---
+titel: Dynamismus
+status: leer
+---
