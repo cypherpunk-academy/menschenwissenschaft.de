@@ -71,7 +71,7 @@
 @media (max-aspect-ratio: 1/1) and (min-width: 600px) {
   .bogen text { font-size: 23px; }
   .punkt-wahrheit .schild { font-size: 14px; }
-  .menue { flex-direction: row; font-size: 18px; }
+  .menue { flex-direction: row; font-size: clamp(13px, 2.3vw, 18px); }
   .menue a { flex: auto; align-items: center; padding-inline: 8px; min-height: 52px; }
   .menue a + a { border-top: 0; border-left: 1px solid rgb(191 151 70 / 0.35); }
 }
@@ -80,11 +80,14 @@
   .szene { --bw: 100vw; align-items: start; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   .menue {
     position: fixed; inset: auto 8px calc(8px + env(safe-area-inset-bottom)); width: auto; transform: none;
-    display: grid; grid-template-columns: 1fr 1fr; font-size: 16px;
+    display: grid; grid-template-columns: repeat(6, 1fr); font-size: 15px;
   }
-  .menue a { align-items: center; padding-inline: 4px; }
-  .menue a:nth-child(2) { border-top: 0; }
-  .menue a:nth-child(even) { border-left: 1px solid rgb(191 151 70 / 0.35); }
+  .menue a { align-items: center; padding-inline: 2px; }
+  /* drei Bereiche oben, zwei unten */
+  .menue a { grid-column: span 2; }
+  .menue a:nth-child(n + 4) { grid-column: span 3; }
+  .menue a:nth-child(-n + 3) { border-top: 0; }
+  .menue a:nth-child(2), .menue a:nth-child(3), .menue a:nth-child(5) { border-left: 1px solid rgb(191 151 70 / 0.35); }
 }
 /* Handy quer: wenig Höhe, Schilder und Menü schmaler */
 @media (min-aspect-ratio: 1/1) and (max-height: 499px) {
@@ -96,4 +99,5 @@
 @media (max-aspect-ratio: 1/1) and (max-width: 385px) {
   .punkt-impuls .schild { max-width: 100px; padding-inline: 0.3em; font-size: 11px; }
   .punkt-wahrheit .schild { padding-inline: 0.3em; font-size: 11px; }
+  .menue { font-size: 14px; }
 }

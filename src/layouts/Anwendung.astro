@@ -18,7 +18,7 @@ const start = bereich && pfad === `/${bereich.id}/`;
     {bereich && (
       <nav class="seitenspalte" aria-label={bereich.name}>
         <a class="bereichsname" href={`/${bereich.id}/`} aria-current={start ? 'page' : undefined}>{bereich.name}</a>
-        <Punktliste bereich={bereich} pfad={pfad} />
+        {bereich.punkte.length > 0 && <Punktliste bereich={bereich} pfad={pfad} />}
       </nav>
     )}
     <main id="inhalt" tabindex="-1"><slot /></main>

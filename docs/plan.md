@@ -4,7 +4,7 @@ Stand: 29. Dezember 2026. Grundlage: Entwürfe und Assets in `design/` und die A
 
 **Grundgedanke:** Das gemalte Bild ist nur der Eingang, die Übersicht. Dahinter liegt eine klar gestaltete Webanwendung mit fünf Bereichen. Wer drin ist, kann zum Bild zurück, muss es aber nie.
 
-**Gebaut:** Übersicht in allen Formaten, Rahmen der Anwendung, Startseiten von vier Bereichen, 37 Textdateien zum Füllen. **Noch nicht gebaut:** Suche, interaktive Ansichten, Veröffentlichung.
+**Gebaut:** Übersicht in allen Formaten, Rahmen der Anwendung, Startseiten der fünf Bereiche, 38 Textdateien zum Füllen. **Noch nicht gebaut:** Suche, interaktive Ansichten, Veröffentlichung.
 
 ## 1. Entscheidungen
 
@@ -13,14 +13,14 @@ Stand: 29. Dezember 2026. Grundlage: Entwürfe und Assets in `design/` und die A
 | Kern | Eine Webanwendung mit fünf Bereichen: Impuls, Strömung, Bewegung, Wahrheit, Evangelium |
 | Eingang | Die gemalte Bühne zeigt die fünf Bereiche und ihre Punkte. Jeder Punkt führt in die Anwendung. |
 | Rückweg | Möglich über das Logo, nie nötig: Jede Seite ist aus der Anwendung heraus erreichbar |
-| Verhältnis zu MCP-Apps | Die fünf Bereiche entsprechen fünf geplanten MCP-Apps. Zuordnung im Einzelnen offen, siehe Abschnitt 12 |
+| Verhältnis zu MCP-Apps | Die fünf Bereiche entsprechen fünf geplanten MCP-Apps. Philo (Impuls) ist fertig, Johanna (Strömung) im Bau, siehe Abschnitt 2 |
 | Farben | Aus dem Bild abgeleitet, in der Anwendung ruhig eingesetzt |
 | Schriften | Special Elite für Überschriften und Menüpunkte, für alles andere die Schriften der früheren ragapp |
 | Technik | Astro, Texte in Markdown/MDX, TypeScript, npm; React nur für interaktive Ansichten (Vorschlag) |
 | Hosting | GitHub Pages, aber noch keine Veröffentlichung |
 | Handy | Eigenes Bühnenbild im Hochformat |
 | Die Wahrheit | Zwölf Seiten zu den zwölf Weltanschauungen |
-| Die Bewegung | Fünfter Bereich, kommt später und steht noch nicht im Menü. Die Navigation ist von Anfang an für fünf ausgelegt, die Bilder sind vorhanden. |
+| Die Bewegung | Steht wie alle Bereiche im Menü. Es gibt nur noch keine Inhalte: Die Menge leuchtet farbig, die Startseite sagt, dass der Bereich vorbereitet wird. |
 | Philo von Freisinn | Seite mit Unterseiten zum Korpus (Werkliste aus dem öffentlichen Katalog von Philos Leser, jedes Werk führt zum Text auf `lesen.ragxxx.com`) und zur Installation des MCP |
 | MCP-Anleitung | Alle Programme mit MCP-Apps, dazu solche, für die man konvertieren kann, z. B. Kimi |
 | Start der Übersicht | Ruhezustand, kein Bereich gewählt |
@@ -70,7 +70,7 @@ Regeln:
   /stroemung/novalis-nietzsche/
   /stroemung/arbeiter-bewegung/
   /stroemung/open-source-kultur/
-/bewegung/                          später
+/bewegung/                          Startseite des Bereichs, noch ohne Punkte
 /wahrheit/                          Startseite des Bereichs
   /wahrheit/<weltanschauung>/       zwölfmal, siehe unten
 /evangelium/                        Startseite des Bereichs
@@ -86,11 +86,13 @@ Alle Bereiche teilen denselben Rahmen. Nur die Startseite des Bereichs ordnet ih
 
 | Bereich | Startseite (Vorschlag) | MCP-App |
 |---|---|---|
-| Impuls | sechs Karten, Philo und Korpus hervorgehoben | offen; der vorhandene Leser gehört inhaltlich am ehesten hierher |
-| Strömung | senkrechte Zeitleiste mit sieben Stationen | offen |
-| Bewegung | später | offen |
+| Impuls | sechs Karten, Philo und Korpus hervorgehoben | **Philo von Freisinn**, fertig |
+| Strömung | senkrechte Zeitleiste mit sieben Stationen | **Johanna von Mittendurch**, im Bau |
+| Bewegung | vorerst nur ein Hinweis, Anordnung folgt mit den Inhalten | offen |
 | Wahrheit | Kreis der zwölf Weltanschauungen, am Handy eine Liste | offen |
 | Evangelium | vier Felder nebeneinander, am Handy untereinander | offen |
+
+Johannas Grundlage (`ragkeep/assistants/johanna-von-mittendurch`) ist derselbe Weg wie die Zeitleiste: von Parsifal über Lessing, Goethe, Schiller, Fichte, Hegel, Schelling und Novalis zur Arbeiterbewegung und zur Open-Source-Kultur. Ihre Texte über Gedankenfehler haben auf der Webseite noch keinen Platz.
 
 ### Webseite und MCP-Apps
 
@@ -132,7 +134,7 @@ Die Anordnung richtet sich nach dem Seitenverhältnis der Fläche, nicht nach de
 | Tablet quer | Querformat bis 1,55, ab 500 px Höhe | wie Web, eigene Komposition |
 | Tablet hoch | Hochformat ab 600 px Breite | Menüleiste unten |
 | Smartphone quer | Querformat unter 500 px Höhe | Menü rechts, Namen neben den Medaillons |
-| Smartphone hoch | Hochformat unter 600 px Breite | Menü als festes Feld (2 × 2) unten, Namen unter den Zeichen |
+| Smartphone hoch | Hochformat unter 600 px Breite | Menü als festes Feld unten (drei oben, zwei darunter), Namen unter den Zeichen |
 
 Ist das Fenster höher oder breiter als das Bild, füllt der Himmel die Fläche und die übrigen Motive laufen weich aus.
 
@@ -330,7 +332,7 @@ menschenwissenschaft.de/
 │   │   ├── bereich/              Medaillons, Zeitleiste, Kreis, Evangelien
 │   │   └── Korpus.astro
 │   ├── ansichten/              + interaktive Ansichten, auch als MCP-App nutzbar
-│   ├── content/                  impuls/ stroemung/ wahrheit/ evangelium/ seiten/
+│   ├── content/                  impuls/ stroemung/ bewegung/ wahrheit/ evangelium/ seiten/
 │   ├── data/
 │   │   ├── bereiche.ts           Menü, Punkte, Unterseiten, Namen
 │   │   ├── buehne.ts             layout.json → Bilder und Positionen
@@ -407,13 +409,13 @@ Trennung: `content/` enthält, was du schreibst, `bereiche.ts`, was wie heißt, 
 ### Abweichungen beim Bau von Etappe 2
 
 - An der Stelle der Suche steht in der Kopfleiste vorerst nur Philo. Die Suche kommt mit Etappe 7, vorher gäbe es nichts zu finden.
-- Logo, Favicon und die vier Zeichen der Handy-Leiste sind einfache, selbst gezeichnete Platzhalter, bis Assets da sind.
+- Logo, Favicon und die fünf Zeichen der Handy-Leiste sind einfache, selbst gezeichnete Platzhalter, bis Assets da sind.
 - Die Seite `/muster/` und die Bausteine für Bedienung entstehen mit der ersten interaktiven Ansicht. Bisher verwendet sie keine Seite.
 - Überschriften der Anwendung haben feste Größen je Gerätebreite statt fließender.
 - Geprüft wird mit dem Skill Impeccable, installiert in `.claude/`. Sein einziger Einwand, der cremefarbene Grund, ist als bewusste Ausnahme eingetragen: Er stammt aus dem Bild.
 
 ## 12. Offene Fragen
 
-1. Welche fünf MCP-Apps sind geplant, und welche gehört zu welchem Bereich? In den vorhandenen Plänen ist nur der Leser beschrieben.
+1. Bekommt Johanna von Mittendurch in der Strömung eine eigene Seite, wie Philo im Impuls? Und wer gehört später zu Bewegung, Wahrheit und Evangelium?
 2. Sollen die Korpustexte auf `lesen.ragxxx.com` bleiben oder später innerhalb der Anwendung erscheinen? Vorschlag: erst verlinken, dann als erste Ansicht übernehmen.
 3. Wie bekommt man ein Konto für das MCP (`https://philo.menschenwissenschaft.de/mcp`)?

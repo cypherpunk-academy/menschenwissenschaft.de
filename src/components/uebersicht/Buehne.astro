@@ -34,7 +34,7 @@ const bogen = (seite: 'oben' | 'unten') =>
 
     <p class="titel" aria-hidden="true">Die<br />Menschen<br />wissenschaft<small>nach Rudolf Steiner</small></p>
 
-    {bereiche.map((b) => (
+    {bereiche.filter((b) => b.punkte.length > 0).map((b) => (
       <ul class:list={['punkte', `z-${b.id}`]} aria-label={b.name}>
         {b.punkte.map((p) => (
           <li>

@@ -69,4 +69,9 @@ main:focus { outline: none; }
   .kopfleiste .philo { flex: none; }
   body:has(.bereichsleiste) { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 385px) { .marke { font-size: 1rem; } .kopfleiste { padding-left: 12px; } }
+@media (min-width: 600px) and (max-width: 767px) {
+  .kopfleiste { padding: 0 12px; }
+  .bereichsleiste a { padding-inline: 8px; font-size: 1rem; }
+  .philo { font-size: 0; }
+}
+@media (max-width: 385px) { .bereichsleiste a { font-size: 0.75rem; } .marke { font-size: 1rem; } .kopfleiste { padding-left: 12px; } }

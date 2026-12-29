@@ -16,14 +16,15 @@ const { bereich } = Astro.props;
 const eintrag = await getEntry('texte', bereich.id);
 if (!eintrag) throw new Error(`Textdatei fehlt: src/content/${bereich.id}/index.md`);
 const { Content } = await render(eintrag);
-const Anordnung = { impuls: Medaillons, stroemung: Zeitleiste, wahrheit: Kreis, evangelium: Evangelien }[bereich.id];
+const Anordnung = { impuls: Medaillons, stroemung: Zeitleiste, wahrheit: Kreis, evangelium: Evangelien, bewegung: undefined }[bereich.id];
 ---
 <Anwendung titel={eintrag.data.titel} beschreibung={eintrag.data.beschreibung} bereich={bereich}>
   <div class="bereichsstart">
     <div class="text einleitung">
       <h1>{eintrag.data.titel}</h1>
+      {!Anordnung && eintrag.data.status === 'leer' && <p class="hinweis">Dieser Bereich wird noch vorbereitet.</p>}
       <Content />
     </div>
-    <Anordnung bereich={bereich} />
+    {Anordnung && <Anordnung bereich={bereich} />}
   </div>
 </Anwendung>

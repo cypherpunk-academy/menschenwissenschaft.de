@@ -1,6 +1,6 @@
 # menschenwissenschaft.de
 
-Webanwendung mit vier Bereichen, das gemalte Bild auf `/` ist der Eingang (Astro). Der Plan steht in `docs/plan.md`.
+Webanwendung mit fünf Bereichen, das gemalte Bild auf `/` ist der Eingang (Astro). Der Plan steht in `docs/plan.md`.
 
 ```bash
 npm install

@@ -16,14 +16,13 @@ export interface Punkt {
 }
 
 export interface Bereich {
-  id: 'impuls' | 'stroemung' | 'wahrheit' | 'evangelium';
+  id: 'impuls' | 'stroemung' | 'bewegung' | 'wahrheit' | 'evangelium';
   name: string;
   /** ohne Artikel, für die Leisten der Anwendung */
   kurz: string;
   punkte: Punkt[];
 }
 
-// „Die Bewegung“ kommt später dazu. Die Bilder dafür liegen schon in layout.json (Zustand „bewegung“).
 export const bereiche: Bereich[] = [
   {
     id: 'impuls',
@@ -52,6 +51,12 @@ export const bereiche: Bereich[] = [
       { slug: 'arbeiter-bewegung', schild: 'Die Arbeiter-Bewegung', ziel: 'kugel-06', ebene: 'schild-arbeiter-bewegung' },
       { slug: 'open-source-kultur', schild: 'Die Open-Source-Kultur', ziel: 'kugel-07', ebene: 'schild-open-source' },
     ],
+  },
+  {
+    id: 'bewegung',
+    name: 'Die Bewegung',
+    kurz: 'Bewegung',
+    punkte: [], // noch keine Inhalte
   },
   {
     id: 'wahrheit',
