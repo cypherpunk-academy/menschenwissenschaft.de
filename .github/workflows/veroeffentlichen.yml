@@ -1,0 +1,48 @@
+name: Veroeffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Abhaengigkeiten
+        run: npm ci
+      - name: Kommt-bald-Seite bauen
+        run: npm run build:kommt-bald
+      - name: Pages
+        uses: actions/configure-pages@v5
+      - name: Artefakt
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.einsatz.outputs.page_url }}
+    steps:
+      - name: Einsetzen
+        id: einsatz
+        uses: actions/deploy-pages@v4

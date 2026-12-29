@@ -1,0 +1,25 @@
+---
+import { bereiche, type Bereich } from '../../data/bereiche';
+import { element } from '../../data/motive';
+import Marke from './Marke.astro';
+import Zeichen from './Zeichen.astro';
+
+interface Props { bereich?: Bereich; pfad: string }
+const { bereich, pfad } = Astro.props;
+const philo = '/impuls/philo-von-freisinn/';
+---
+<header class="kopfleiste">
+  <a class="marke" href={bereich ? `/#${bereich.id}` : '/'} aria-label="Menschenwissenschaft, zur Übersicht">
+    <Marke /><span>Menschenwissenschaft</span>
+  </a>
+  <nav class="bereichsleiste" aria-label="Bereiche">
+    {bereiche.map((b) => (
+      <a href={`/${b.id}/`} aria-current={pfad === `/${b.id}/` ? 'page' : b === bereich ? 'true' : undefined}>
+        <Zeichen bereich={b.id} />{b.kurz}
+      </a>
+    ))}
+  </nav>
+  <a class="philo" href={philo} aria-current={pfad === philo ? 'page' : undefined}>
+    <img src={element('medaillon-philo')} width="32" height="32" alt="" />Philo
+  </a>
+</header>

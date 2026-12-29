@@ -10,12 +10,16 @@ export async function getStaticPaths() {
   for (const b of bereiche) for (const p of b.punkte) {
     if (!ids.has(`${b.id}/${p.slug}`)) throw new Error(`Textdatei fehlt: src/content/${b.id}/${p.slug}.md`);
   }
-  return texte.map((t) => ({ params: { pfad: t.id.replace(/^seiten\//, '') }, props: { eintrag: t } }));
+  // Die Einleitungen der Bereiche stehen auf deren Startseiten, siehe [bereich]/index.astro
+  const start = new Set<string>(bereiche.map((b) => b.id));
+  return texte
+    .filter((t) => !start.has(t.id))
+    .map((t) => ({ params: { pfad: t.id.replace(/^seiten\//, '') }, props: { eintrag: t } }));
 }
 const { eintrag } = Astro.props;
-const { Content } = await render(eintrag);
+const { Content, headings } = await render(eintrag);
 ---
-<Text eintrag={eintrag}>
+<Text eintrag={eintrag} ueberschriften={headings}>
   <Content />
   {eintrag.id === 'impuls/philo-von-freisinn/korpus' && <Korpus />}
 </Text>

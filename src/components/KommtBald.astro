@@ -1,0 +1,50 @@
+---
+import '@fontsource/marcellus/400.css';
+import '../styles/tokens.css';
+import '../styles/basis.css';
+import '../styles/kommt-bald.css';
+import titelschrift from '../../design/assets/schrift/SpecialElite-Regular.woff2?url';
+
+const titel = 'Die Menschenwissenschaft';
+const beschreibung = 'Die Menschenwissenschaft nach Rudolf Steiner. Die Seite kommt bald.';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta name="theme-color" content="#f3eadf" />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:image" content="https://menschenwissenschaft.de/kommt-bald.webp" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://menschenwissenschaft.de/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titelschrift} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/kommt-bald.webp" as="image" type="image/webp" />
+  </head>
+  <body>
+    <div class="kommt-bald">
+      <div class="kommt-bald-bild">
+        <img
+          src="/kommt-bald.webp"
+          srcset="/kommt-bald-1280.webp 1280w, /kommt-bald.webp 2576w"
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          width="2576"
+          height="1438"
+          alt="Die Menschenwissenschaft nach Rudolf Steiner"
+        />
+      </div>
+      <footer class="kommt-bald-fuss">
+        <h1 class="nur-vorlesen">{titel}</h1>
+        <p>Kommt bald</p>
+        <nav aria-label="Rechtliches">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,12 +1,29 @@
 ---
-import Basis from '../../layouts/Basis.astro';
-import Buehne from '../../components/Buehne.astro';
+import { getEntry, render } from 'astro:content';
+import Anwendung from '../../layouts/Anwendung.astro';
+import Medaillons from '../../components/bereich/Medaillons.astro';
+import Zeitleiste from '../../components/bereich/Zeitleiste.astro';
+import Kreis from '../../components/bereich/Kreis.astro';
+import Evangelien from '../../components/bereich/Evangelien.astro';
 import { bereiche } from '../../data/bereiche';
-import '../../styles/buehne.css';
+import '../../styles/text.css';
+import '../../styles/bereich.css';
 
 export function getStaticPaths() {
   return bereiche.map((b) => ({ params: { bereich: b.id }, props: { bereich: b } }));
 }
 const { bereich } = Astro.props;
+const eintrag = await getEntry('texte', bereich.id);
+if (!eintrag) throw new Error(`Textdatei fehlt: src/content/${bereich.id}/index.md`);
+const { Content } = await render(eintrag);
+const Anordnung = { impuls: Medaillons, stroemung: Zeitleiste, wahrheit: Kreis, evangelium: Evangelien }[bereich.id];
 ---
-<Basis titel={bereich.name}><Buehne zustand={bereich.id} /></Basis>
+<Anwendung titel={eintrag.data.titel} beschreibung={eintrag.data.beschreibung} bereich={bereich}>
+  <div class="bereichsstart">
+    <div class="text einleitung">
+      <h1>{eintrag.data.titel}</h1>
+      <Content />
+    </div>
+    <Anordnung bereich={bereich} />
+  </div>
+</Anwendung>

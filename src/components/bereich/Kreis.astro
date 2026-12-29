@@ -1,0 +1,19 @@
+---
+import type { Bereich } from '../../data/bereiche';
+import { motiv, richtung, zeichenname } from '../../data/motive';
+interface Props { bereich: Bereich }
+const { bereich } = Astro.props;
+const punkte = bereich.punkte.map((p) => ({ ...p, ...richtung(p.ziel) }));
+---
+<div class="kreis">
+  <ul>
+    <li class="ringe" aria-hidden="true"><svg viewBox="-100 -100 200 200">{[96, 78, 60, 42, 24].map((r) => <circle r={r} />)}</svg></li>
+    {punkte.map((p) => (
+      <li style={`--x:${p.x.toFixed(3)};--y:${p.y.toFixed(3)}`}>
+        <a href={`/${bereich.id}/${p.slug}/`}>
+          <img src={motiv(bereich.id, p)} alt="" /><span>{p.schild}</span><small>{zeichenname[p.ziel]}</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

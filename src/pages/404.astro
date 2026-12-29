@@ -1,0 +1,12 @@
+---
+import Anwendung from '../layouts/Anwendung.astro';
+import { bereiche } from '../data/bereiche';
+import '../styles/text.css';
+---
+<Anwendung titel="Seite nicht gefunden">
+  <article class="text">
+    <header class="textkopf"><h1>Seite nicht gefunden</h1></header>
+    <p>Unter dieser Adresse gibt es keine Seite. Vielleicht findest du sie in einem der Bereiche:</p>
+    <ul>{bereiche.map((b) => <li><a href={`/${b.id}/`}>{b.name}</a></li>)}<li><a href="/">Übersicht</a></li></ul>
+  </article>
+</Anwendung>

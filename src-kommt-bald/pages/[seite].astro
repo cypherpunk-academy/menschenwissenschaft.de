@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Schlicht from '../../src/layouts/Schlicht.astro';
+
+export async function getStaticPaths() {
+  const texte = await getCollection('texte');
+  return texte
+    .filter((t) => t.id === 'seiten/impressum' || t.id === 'seiten/datenschutz')
+    .map((t) => ({ params: { seite: t.id.replace(/^seiten\//, '') }, props: { eintrag: t } }));
+}
+const { eintrag } = Astro.props;
+const { Content } = await render(eintrag);
+---
+<Schlicht titel={eintrag.data.titel}>
+  <Content />
+</Schlicht>

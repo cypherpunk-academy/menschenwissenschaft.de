@@ -1,0 +1,7 @@
+---
+interface Props { nach?: 'rechts' | 'links' }
+const { nach = 'rechts' } = Astro.props;
+---
+<svg class="pfeil" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={nach === 'rechts' ? 'M2 8h11M9 4l4 4-4 4' : 'M14 8H3M7 4 3 8l4 4'} />
+</svg>

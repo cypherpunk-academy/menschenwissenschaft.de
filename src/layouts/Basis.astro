@@ -1,11 +1,17 @@
 ---
-import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/lora/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource/marcellus/400.css';
 import '../styles/tokens.css';
 import '../styles/basis.css';
+import titelschrift from '../../design/assets/schrift/SpecialElite-Regular.woff2?url';
+import textschrift from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
 
-interface Props { titel?: string; beschreibung?: string }
+interface Props { titel?: string; beschreibung?: string; bereich?: string; vorladen?: 'nur-titel' }
 const SEITE = 'Die Menschenwissenschaft';
-const { titel, beschreibung } = Astro.props;
+const { titel, beschreibung, bereich, vorladen } = Astro.props;
 ---
 <!doctype html>
 <html lang="de">
@@ -15,7 +21,9 @@ const { titel, beschreibung } = Astro.props;
     <title>{titel ? `${titel} · ${SEITE}` : SEITE}</title>
     {beschreibung && <meta name="description" content={beschreibung} />}
     <meta name="theme-color" content="#f3eadf" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titelschrift} as="font" type="font/woff2" crossorigin />
+    {!vorladen && <link rel="preload" href={textschrift} as="font" type="font/woff2" crossorigin />}
   </head>
-  <body><slot /></body>
+  <body data-bereich={bereich}><slot /></body>
 </html>

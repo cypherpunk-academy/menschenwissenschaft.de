@@ -1,0 +1,12 @@
+---
+import type { Bereich } from '../../data/bereiche';
+import { element, motiv } from '../../data/motive';
+interface Props { bereich: Bereich }
+const { bereich } = Astro.props;
+const rose = element('rose');
+---
+<ul class="evangelien">
+  {bereich.punkte.map((p) => (
+    <li><a href={`/${bereich.id}/${p.slug}/`}><img class="zeichen" src={motiv(bereich.id, p)} alt="" /><span>{p.schild}</span><img class="rose" src={rose} width="34" height="27" alt="" /></a></li>
+  ))}
+</ul>

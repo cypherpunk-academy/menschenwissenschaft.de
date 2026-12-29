@@ -1,0 +1,16 @@
+---
+/** Einfarbige Motive der Bereiche für die Leiste am Handy; vorläufig, bis eigene Assets da sind */
+import type { Bereich } from '../../data/bereiche';
+interface Props { bereich: Bereich['id'] }
+const { bereich } = Astro.props;
+const zwoelf = Array.from({ length: 12 }, (_, i) => {
+  const w = (i * Math.PI) / 6;
+  return [12 + 8.5 * Math.sin(w), 12 - 8.5 * Math.cos(w)].map((n) => n.toFixed(2));
+});
+---
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {bereich === 'impuls' && <><circle cx="12" cy="8" r="5" /><circle cx="8" cy="15" r="5" /><circle cx="16" cy="15" r="5" /></>}
+  {bereich === 'stroemung' && <path d="M2 8c3.5-4 6.500-4 10 0s6.500 4 10 0M2 13c3.500-4 6.500-4 10 0s6.500 4 10 0M2 18c3.500-4 6.500-4 10 0s6.500 4 10 0" />}
+  {bereich === 'wahrheit' && zwoelf.map(([x, y]) => <circle cx={x} cy={y} r="1.300" fill="currentColor" stroke="none" />)}
+  {bereich === 'evangelium' && <><path d="M12 12C8 9 8.500 3 12 2.500 15.500 3 16 9 12 12ZM12 12c3-4 9-3.500 9.500 0-.5 3.500-6.500 4-9.500 0ZM12 12c4 3 3.500 9 0 9.500C8.500 21 8 15 12 12ZM12 12c-3 4-9 3.500-9.500 0C3 8.500 9 8 12 12Z" /></>}
+</svg>

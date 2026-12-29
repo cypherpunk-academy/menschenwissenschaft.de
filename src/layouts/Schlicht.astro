@@ -1,0 +1,35 @@
+---
+import '@fontsource-variable/lora/wght.css';
+import '@fontsource/marcellus/400.css';
+import '../styles/tokens.css';
+import '../styles/basis.css';
+import '../styles/kommt-bald.css';
+import titelschrift from '../../design/assets/schrift/SpecialElite-Regular.woff2?url';
+
+interface Props { titel: string }
+const { titel } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titel} · Die Menschenwissenschaft</title>
+    <meta name="theme-color" content="#f3eadf" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titelschrift} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="schlicht">
+      <header><a href="/">Die Menschenwissenschaft</a></header>
+      <main>
+        <h1>{titel}</h1>
+        <slot />
+      </main>
+      <footer>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </footer>
+    </div>
+  </body>
+</html>

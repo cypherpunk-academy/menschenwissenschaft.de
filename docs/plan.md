@@ -2,30 +2,58 @@
 
 Stand: 29. Dezember 2026. Grundlage: Entwürfe und Assets in `design/` und die Antworten von Michael.
 
-**Gebaut:** Bühne in allen Formaten, 33 Textdateien zum Füllen, Textlayout. **Noch nicht gebaut:** Suche, Veröffentlichung.
+**Grundgedanke:** Das gemalte Bild ist nur der Eingang, die Übersicht. Dahinter liegt eine klar gestaltete Webanwendung mit fünf Bereichen. Wer drin ist, kann zum Bild zurück, muss es aber nie.
+
+**Gebaut:** Übersicht in allen Formaten, Rahmen der Anwendung, Startseiten von vier Bereichen, 37 Textdateien zum Füllen. **Noch nicht gebaut:** Suche, interaktive Ansichten, Veröffentlichung.
 
 ## 1. Entscheidungen
 
 | Thema | Entscheidung |
 |---|---|
-| Kern | Eine gemalte Bühne mit fünf Bereichen. Jeder Punkt auf der Bühne führt zu einer eigenen Textseite. |
-| Technik | Astro, Texte in Markdown/MDX, TypeScript, npm |
+| Kern | Eine Webanwendung mit fünf Bereichen: Impuls, Strömung, Bewegung, Wahrheit, Evangelium |
+| Eingang | Die gemalte Bühne zeigt die fünf Bereiche und ihre Punkte. Jeder Punkt führt in die Anwendung. |
+| Rückweg | Möglich über das Logo, nie nötig: Jede Seite ist aus der Anwendung heraus erreichbar |
+| Verhältnis zu MCP-Apps | Die fünf Bereiche entsprechen fünf geplanten MCP-Apps. Zuordnung im Einzelnen offen, siehe Abschnitt 12 |
+| Farben | Aus dem Bild abgeleitet, in der Anwendung ruhig eingesetzt |
+| Schriften | Special Elite für Überschriften und Menüpunkte, für alles andere die Schriften der früheren ragapp |
+| Technik | Astro, Texte in Markdown/MDX, TypeScript, npm; React nur für interaktive Ansichten (Vorschlag) |
 | Hosting | GitHub Pages, aber noch keine Veröffentlichung |
 | Handy | Eigenes Bühnenbild im Hochformat |
 | Die Wahrheit | Zwölf Seiten zu den zwölf Weltanschauungen |
-| Die Bewegung | Kommt später und steht noch nicht im Menü. Die Bilder dafür sind vorhanden. |
+| Die Bewegung | Fünfter Bereich, kommt später und steht noch nicht im Menü. Die Navigation ist von Anfang an für fünf ausgelegt, die Bilder sind vorhanden. |
 | Philo von Freisinn | Seite mit Unterseiten zum Korpus (Werkliste aus dem öffentlichen Katalog von Philos Leser, jedes Werk führt zum Text auf `lesen.ragxxx.com`) und zur Installation des MCP |
 | MCP-Anleitung | Alle Programme mit MCP-Apps, dazu solche, für die man konvertieren kann, z. B. Kimi |
-| Start der Seite | Ruhezustand, kein Bereich gewählt |
+| Start der Übersicht | Ruhezustand, kein Bereich gewählt |
 | Suche | Zum Start, ohne Server; sinnvoll erst mit Texten |
 | Nicht im Umfang | Weitere Sprachen, Chat auf der Seite, Audio, Nutzerkonten, Formulare, Dunkelmodus |
 | Texte | Werden noch entworfen. Erster Schritt sind Leerseiten. |
 
-## 2. Seitenstruktur
+## 2. Architektur
+
+### Zwei Ebenen
+
+| | Übersicht | Anwendung |
+|---|---|---|
+| Adresse | nur `/` | alles andere |
+| Aufgabe | Eindruck, Orientierung, Einstieg | lesen, suchen, arbeiten |
+| Gestaltung | gemaltes Bild, Goldtafel | klare Flächen, Text, wenig Schmuck |
+| Navigation | Menütafel und Punkte im Bild | feste Navigation mit allen Bereichen |
+| Bilder | rund 1 MB | höchstens ein kleines Motiv je Seite |
+
+Regeln:
+
+1. **Kein Zwang zurück.** Von jeder Seite sind alle Bereiche, alle Punkte des aktuellen Bereichs, Suche und Philo direkt erreichbar.
+2. **Kein Zwang hindurch.** Links von außen und Suchtreffer führen direkt in die Anwendung, ohne das Bild zu laden.
+3. **Rückweg immer am selben Ort.** Das Logo oben links führt zur Übersicht. Sie öffnet sich mit dem Bereich, aus dem man kommt.
+4. **Gleiche Namen, gleiche Farben, gleiche Motive** auf beiden Ebenen, damit man sich wiedererkennt.
+
+### Adressen
 
 ```
-/                                   Bühne im Ruhezustand
-/impuls/                            Bühne, Medaillons leuchten
+/                                   Übersicht (Bild)
+/#impuls  /#stroemung  …            Übersicht, Bereich leuchtet
+──────────────────────────────────  ab hier Anwendung
+/impuls/                            Startseite des Bereichs
   /impuls/die-werke/
   /impuls/die-kernpunkte/
   /impuls/soziale-gesundheit/
@@ -34,7 +62,7 @@ Stand: 29. Dezember 2026. Grundlage: Entwürfe und Assets in `design/` und die A
     /impuls/philo-von-freisinn/installation/
   /impuls/die-philosophie-der-freiheit/
   /impuls/erneuerung-des-sozialen/
-/stroemung/                         Bühne, Strom leuchtet blau
+/stroemung/                         Startseite des Bereichs
   /stroemung/parsifal/
   /stroemung/johanna-von-orleans/
   /stroemung/lessing-goethe-schiller/
@@ -42,14 +70,38 @@ Stand: 29. Dezember 2026. Grundlage: Entwürfe und Assets in `design/` und die A
   /stroemung/novalis-nietzsche/
   /stroemung/arbeiter-bewegung/
   /stroemung/open-source-kultur/
-/wahrheit/                          Bühne, Tierkreis leuchtet
+/bewegung/                          später
+/wahrheit/                          Startseite des Bereichs
   /wahrheit/<weltanschauung>/       zwölfmal, siehe unten
-/evangelium/                        Bühne in Gold, vier Rosen
+/evangelium/                        Startseite des Bereichs
   /evangelium/lukas/  markus/  johannes/  matthaeus/
 /suche/  /impressum/  /datenschutz/  /404
 ```
 
 Das sind 29 Punkte plus Korpus und Installation. Die drei hellen Kugeln oben rechts im Strom bleiben namenlos und sind nicht anklickbar.
+
+### Die fünf Bereiche
+
+Alle Bereiche teilen denselben Rahmen. Nur die Startseite des Bereichs ordnet ihre Punkte so an, wie es zum Inhalt passt:
+
+| Bereich | Startseite (Vorschlag) | MCP-App |
+|---|---|---|
+| Impuls | sechs Karten, Philo und Korpus hervorgehoben | offen; der vorhandene Leser gehört inhaltlich am ehesten hierher |
+| Strömung | senkrechte Zeitleiste mit sieben Stationen | offen |
+| Bewegung | später | offen |
+| Wahrheit | Kreis der zwölf Weltanschauungen, am Handy eine Liste | offen |
+| Evangelium | vier Felder nebeneinander, am Handy untereinander | offen |
+
+### Webseite und MCP-Apps
+
+Eine MCP-App ist eine HTML-Ansicht, die ein Programm wie Claude im Gespräch anzeigt. Damit nicht alles zweimal gebaut wird:
+
+- **Ansicht und Rahmen sind getrennt.** Eine Ansicht (z. B. Zeitleiste, Kreis, Leser) kennt weder Navigation noch Adresse. Auf der Webseite steckt sie im Rahmen der Anwendung, in Claude steht sie allein.
+- **Daten kommen über eine Schnittstelle.** Auf der Webseite aus den Textdateien oder der öffentlichen Philo-API, in der MCP-App über den MCP-Server. Philos Leser (`ragrun/web`) macht es schon so.
+- **Gemeinsames Aussehen.** Farben, Schriften und Maße stehen in einer Datei (`tokens.css`), die beide verwenden.
+- **Texte bleiben ohne JavaScript lesbar.** Nur echte Werkzeuge werden interaktive Ansichten.
+
+Die MCP-Server selbst bleiben in ragrun. Dieses Projekt liefert höchstens die Ansichten.
 
 ### Die zwölf Weltanschauungen
 
@@ -70,6 +122,8 @@ Jeder Text hat im Kopf einen `status`: `leer`, `entwurf` oder `fertig`. Solange 
 
 ## 3. Zielgeräte
 
+### Übersicht
+
 Die Anordnung richtet sich nach dem Seitenverhältnis der Fläche, nicht nach dem Gerätenamen.
 
 | Format | Bedingung | Aufbau |
@@ -80,14 +134,30 @@ Die Anordnung richtet sich nach dem Seitenverhältnis der Fläche, nicht nach de
 | Smartphone quer | Querformat unter 500 px Höhe | Menü rechts, Namen neben den Medaillons |
 | Smartphone hoch | Hochformat unter 600 px Breite | Menü als festes Feld (2 × 2) unten, Namen unter den Zeichen |
 
-- **Zwischengrößen:** Ist das Fenster höher oder breiter als das Bild, füllt der Himmel die Fläche und die übrigen Motive laufen weich aus.
+Ist das Fenster höher oder breiter als das Bild, füllt der Himmel die Fläche und die übrigen Motive laufen weich aus.
+
+### Anwendung
+
+Hier zählt nur die Breite:
+
+| Breite | Bereiche | Punkte des Bereichs | Inhalt |
+|---|---|---|---|
+| unter 600 px | Leiste unten, fünf Plätze mit Motiv und Kurzname | Auswahl unter dem Titel, aufklappbar | eine Spalte |
+| 600 bis 1023 px | Leiste oben | Auswahl unter dem Titel, aufklappbar | eine Spalte, zentriert |
+| ab 1024 px | Leiste oben | feste Spalte links, 240 px | Textspalte |
+| ab 1440 px | Leiste oben | feste Spalte links | Textspalte, rechts Platz für Inhalt der Seite und Quellen |
+
+Ist das Fenster unter 500 px hoch (Handy quer), steht die Bereichsleiste oben und scrollt mit weg.
+
+### Für beide
+
 - **Berührungsflächen:** mindestens 44 × 44 px.
 - **Kein Hover als Voraussetzung:** Alle Namen sind immer sichtbar.
 - **Höhe:** `100svh` statt `100vh`, dazu `safe-area-inset`.
 
-Geprüft in Chrome: 360×640, 390×700, 844×390, 820×1180, 1180×820, 1440×900, 2100×900. Noch offen: echte Geräte. Zielbrowser: Safari auf iOS und macOS, Chrome, Firefox, Edge, jeweils die letzten zwei Versionen.
+Die Übersicht ist in Chrome geprüft: 360×640, 390×700, 844×390, 820×1180, 1180×820, 1440×900, 2100×900. Noch offen: echte Geräte. Zielbrowser: Safari auf iOS und macOS, Chrome, Firefox, Edge, jeweils die letzten zwei Versionen.
 
-## 4. Die Bühne
+## 4. Die Übersicht (Bühne)
 
 ### Prinzip
 
@@ -99,12 +169,54 @@ Grundlage ist die Lieferung in `design/assets`: einzelne Ebenen und eine `layout
 
 ### Verhalten
 
-1. `/`, `/impuls/`, `/stroemung/`, `/wahrheit/` und `/evangelium/` sind echte HTML-Seiten. Ohne JavaScript funktioniert alles als normale Navigation.
-2. Mit JavaScript blendet ein Klick im Menü um und setzt die Adresse. Die Zurück-Taste funktioniert.
-3. Ein zweiter Klick auf den aktiven Bereich führt zurück in den Ruhezustand.
-4. Überblendung 600 ms, bei `prefers-reduced-motion` sofort.
+1. **Erster Klick** auf einen Bereich im Menü: Er leuchtet auf, seine Punkte erscheinen. Der Menüeintrag zeigt nun „öffnen →“.
+2. **Zweiter Klick** auf denselben Eintrag: Die Startseite des Bereichs in der Anwendung öffnet sich.
+3. **Klick auf einen Punkt:** Seine Seite in der Anwendung öffnet sich.
+4. **Klick auf den Hintergrund oder Escape:** zurück in den Ruhezustand.
+5. Der leuchtende Bereich steht als `#impuls` in der Adresse. Zurück-Taste und Rückkehr aus der Anwendung stellen ihn wieder her.
+6. Ohne JavaScript führt das Menü direkt zu den Startseiten der Bereiche.
+7. Überblendung 600 ms, bei `prefers-reduced-motion` sofort. Von der Übersicht in die Anwendung blendet die Seite kurz über (200 ms).
 
-## 5. Assets
+## 5. Die Anwendung
+
+### Rahmen
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ ◉ Menschenwissenschaft   Impuls Strömung Wahrheit …     🔍   │  Kopfleiste
+├───────────────┬──────────────────────────────────────────────┤
+│ Der Impuls    │  Impuls › Die Kernpunkte                     │
+│               │                                              │
+│ Die Werke     │  Die Kernpunkte                              │
+│ ▌Kernpunkte   │                                              │
+│ Soziale Ges.  │  Text …                                      │
+│ Philo         │                                              │
+│ …             │  Quellen                                     │
+│               │  ← Die Werke        Soziale Gesundheit →     │
+├───────────────┴──────────────────────────────────────────────┤
+│ Impressum  Datenschutz                                       │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **Kopfleiste:** 56 px hoch, bleibt beim Scrollen stehen. Links das Logo (zur Übersicht), dann die Bereiche, rechts die Suche. Der aktive Bereich trägt einen Strich in seiner Akzentfarbe.
+- **Seitenspalte:** alle Punkte des Bereichs, der aktuelle ist markiert.
+- **Inhalt:** Brotkrumen, Titel, Text, Quellen, Nachbarn.
+- **Kein Malgrund hinter Text.** Ein Motiv des Punktes (Medaillon, Kugel, Zeichen, Rose) darf klein neben dem Titel stehen.
+
+### Seitentypen
+
+| Typ | Verwendung |
+|---|---|
+| Bereichsstart | Einleitung und Anordnung der Punkte, siehe Abschnitt 2 |
+| Textseite | alle Punkte, Korpus, Installation, Impressum |
+| Ansicht | interaktives Werkzeug, volle Breite neben der Seitenspalte |
+| Suche | Eingabe und Treffer, nach Bereich gefiltert |
+
+### Zustände
+
+Für jede Ansicht werden vier Zustände gestaltet: lädt, leer, Fehler, fertig. Leere Texte zeigen einen kurzen Hinweis und die Nachbarn, nie eine Sackgasse.
+
+## 6. Assets
 
 Vorhanden und verwendet: Himmel, Strom, Rauch und Menschen je Format, Tierkreis, Medaillons, Logos, Kugeln, Lichter, Rosen, Blume, Ringe, Figuren, Special Elite.
 
@@ -114,114 +226,145 @@ Noch offen:
 |---|---|
 | Vorschaubild 1200 × 630 mit Titel | geteilte Links |
 | Favicon-Motiv, bei 16 px erkennbar | Browser-Tab |
-| Kopfstreifen je Bereich, 3:1 | Textseiten; bis dahin Ausschnitte der Bühne |
-| Kleinere Fassungen für das Handy | Der Ruhezustand lädt dort rund 920 KB Bilder, siehe Ziele |
+| Kleines Logo, bei 32 px erkennbar | Kopfleiste, Rückweg zur Übersicht |
+| Fünf Bereichsmotive, einfarbig, bei 24 px erkennbar | untere Leiste am Handy |
+| Kleinere Fassungen für das Handy | Die Übersicht lädt dort im Ruhezustand rund 920 KB Bilder, siehe Ziele |
 
-## 6. Designsystem
+Kopfstreifen für Textseiten werden nicht mehr gebraucht.
+
+## 7. Designsystem
 
 ### Haltung
 
-Gemaltes Papier, Gold als Zeichen für „aktiv“, Tintenblau für Schrift. Die Bühne darf reich sein, die Textseiten sind ruhig: Der Text ist dort die Hauptsache.
+Die Übersicht darf reich sein, die Anwendung ist klar. Aus dem Bild kommen Papier, Tintenblau, Gold und die fünf Akzente. Nicht übernommen werden Malstruktur, Verläufe, Glas und Goldschatten.
 
 ### Farben
 
-Aus den Entwürfen gemessen, Kontraste berechnet:
+Aus den Entwürfen gemessen oder davon abgeleitet, Kontraste berechnet.
+
+**Grundfarben**
 
 | Token | Wert | Verwendung | Kontrast |
 |---|---|---|---|
-| `--papier` | `#f3eadf` | Grundfläche | |
-| `--papier-warm` | `#fae1b8` | Tafel, Schilder | |
+| `--papier` | `#f3eadf` | Grund der Anwendung | |
+| `--papier-hell` | `#fbf6ee` | Karten, Kopfleiste, Eingabefelder (neu) | |
+| `--papier-warm` | `#fae1b8` | Tafel und Schilder der Übersicht, Hover | |
 | `--pfirsich` | `#fadbbc` | Flächen, Zitate | |
 | `--flieder` | `#dcd1d9` | Trennflächen | |
-| `--tinte` | `#1b3468` | Titel, Links, Menü | 10,2 auf Papier, 6,7 auf Gold |
+| `--linie` | `#d9cbb8` | feine Trennlinien, nie einziges Merkmal (neu) | 1,3 |
+| `--tinte` | `#1b3468` | Überschriften, Links, Menü | 10,2 auf Papier, 6,7 auf Gold |
 | `--text` | `#2b2320` | Fließtext | 12,9 auf Papier |
-| `--gold` | `#e5bb56` | aktiver Zustand, Fläche | nur als Fläche |
-| `--gold-rand` | `#bf9746` | Zierrahmen | 2,3, nie für Schrift |
-| `--gold-tief` | `#7d5a1c` | kleine Goldschrift, Fokusrahmen | 4,9 auf Papier warm |
+| `--text-leise` | `#6b5d55` | Nebenangaben (neu) | 5,3 auf Papier |
+| `--gold` | `#e5bb56` | aktiver Zustand, Hauptknopf | nur als Fläche |
+| `--gold-rand` | `#bf9746` | Zierrahmen der Übersicht | 2,3, nie für Schrift |
+| `--gold-tief` | `#7d5a1c` | kleine Goldschrift, Fokusrahmen | 5,3 auf Papier |
+| `--fehler` | `#a3271c` | Fehlermeldungen (neu) | 6,2 auf Papier |
+| `--erfolg` | `#3d6a3a` | Bestätigungen (neu) | 5,3 auf Papier |
 
-Jeder Bereich bekommt einen Akzent für Linien und Kopfstreifen, nicht für Fließtext:
+**Bereiche.** Jede Seite setzt `data-bereich`, daraus folgen `--akzent` und `--akzent-zart`. Der Akzent ist Strich, Markierung und Motivfarbe, nie Schriftfarbe. Auf der zarten Fläche steht Schrift in Tinte oder Text.
 
-| Impuls | Strömung | Bewegung | Wahrheit | Evangelium |
-|---|---|---|---|---|
-| `#e66835` | `#3263ac` | `#6b4a5d` | `#887cc1` | `#fbda88` |
+| Bereich | `--akzent` | `--akzent-zart` | Tinte auf zart |
+|---|---|---|---|
+| Impuls | `#e66835` | `#f1d3c0` | 8,5 |
+| Strömung | `#3263ac` | `#d0d2d6` | 8,0 |
+| Bewegung | `#6b4a5d` | `#dbcdc8` | 7,8 |
+| Wahrheit | `#887cc1` | `#e0d6da` | 8,5 |
+| Evangelium | `#fbda88` | `#f4e7cf` | 9,9 |
 
-Die zwölf Zeichenfarben (z. B. Krebs `#ffc042`, Stier `#887cc1`, Schütze `#80bac9`) werden beim Bau aus den fertigen Assets übernommen.
+Das Gelb des Evangeliums ist auf Papier kaum zu sehen (Kontrast 1,1), das Orange des Impulses liegt mit 2,8 knapp unter der Grenze von 3. Aktive Einträge sind deshalb immer zusätzlich durch `--akzent-zart` und einen Strich in Tinte erkennbar.
+
+Die zwölf Zeichenfarben (z. B. Krebs `#ffc042`, Stier `#887cc1`, Schütze `#80bac9`) kommen aus den fertigen Assets.
 
 ### Schrift
 
-| Rolle | Schrift | Größe |
-|---|---|---|
-| Titel, Menü, Schilder | **Special Elite** (die Schrift der Entwürfe, Apache-Lizenz 2.0) | 14 bis 64 px, fließend mit `clamp()` |
-| Fließtext | **Source Serif 4** (Vorschlag, freie Lizenz) | 18 px am Handy, 20 px ab Tablet, Zeilenhöhe 1,6 |
+Die ragapp hatte vier Schriften mit festen Rollen. Special Elite übernimmt die Rolle von Cinzel (Überschriften), die anderen drei bleiben, wie sie waren:
 
-Special Elite ist für lange Texte zu unruhig, daher die zweite Schrift. Ihr fehlt nur das große ẞ. Beide Schriften liegen als WOFF2 auf der eigenen Seite, ohne Abruf bei Google.
+| Rolle | Schrift | Größe | In ragapp |
+|---|---|---|---|
+| Überschriften, Menüpunkte, Schilder | **Special Elite** | 14 bis 64 px | Cinzel |
+| Originaltexte: Zitate, Leser, Werktitel | **Cormorant Garamond**, auch kursiv | 20 bis 24 px, Zeilenhöhe 1,5 | ebenso |
+| Eigene Texte, Texte von Philo, Eingaben | **Lora**, auch kursiv und fett | 17 px am Handy, 18 px ab Tablet, Zeilenhöhe 1,6 | ebenso |
+| Kleine Beschriftungen: Brotkrumen, Knöpfe, Datum, Ort, Filter | **Marcellus** | 13 bis 16 px | ebenso |
+
+- So ist auf einen Blick erkennbar, was Original ist (Cormorant Garamond) und was darüber geschrieben wurde (Lora).
+- Cormorant Garamond wirkt klein und steht deshalb nie unter 20 px. Für Bedienelemente wird sie nicht verwendet.
+- Marcellus und Special Elite haben nur einen Schnitt. Hervorhebung geschieht dort über Farbe und Fläche, nie über künstliches Fett.
+- Source Serif 4 entfällt.
+- Alle vier liegen als WOFF2 auf der eigenen Seite, ohne Abruf bei Google. Vorgeladen werden nur Special Elite und Lora.
 
 ### Maße
 
 - Abstände: 4, 8, 12, 16, 24, 32, 48, 64, 96 px
 - Textbreite: höchstens 66 Zeichen
-- Radien: 8 px für Karten, 24 px für die Tafel, voll rund für Schilder
-- Schatten: ein weicher Goldschatten für schwebende Flächen, sonst keine
-- Bewegung: 200 ms für Bedienung, 600 ms für Bühnenwechsel
+- Radien: 8 px für Karten, Knöpfe und Felder; 24 px und voll rund nur auf der Übersicht
+- Schatten: in der Anwendung keine, Flächen trennen sich durch Farbe und Linie
+- Bewegung: 200 ms für Bedienung, 600 ms für den Wechsel auf der Übersicht
 
 ### Bausteine
 
-| Baustein | Aufgabe |
-|---|---|
-| `Buehne` | Bild, Überblendung, Moduswahl |
-| `Punkt` | Link mit Schild; Varianten Kugel, Medaillon, Zeichen, Rose |
-| `Menue` | Goldtafel, Leiste oder festes Feld, je nach Format |
-| `Kopfstreifen` | Motiv des Bereichs über dem Text, führt zurück zur Bühne |
-| `Textkoerper` | Typografie für Absätze, Listen, Zwischentitel |
-| `Zitat`, `Quellen` | Zitat mit Beleg, nummerierte Quellenliste |
-| `Nachbarn` | Vorheriger und nächster Punkt im selben Bereich |
-| `Suchfeld`, `Fusszeile` | Suche, Impressum, Datenschutz |
+| Ebene | Baustein | Aufgabe |
+|---|---|---|
+| Übersicht | `Buehne`, `Punkt`, `Tafel` | Bild, Links mit Schild, Goldmenü |
+| Rahmen | `Kopfleiste`, `Bereichsleiste`, `Seitenspalte`, `Brotkrumen`, `Fusszeile` | Navigation der Anwendung |
+| Anordnung | `Karte`, `Zeitleiste`, `Kreis`, `Liste` | Startseiten der Bereiche |
+| Text | `Textkoerper`, `Zitat`, `Quellen`, `Nachbarn` | Lesen |
+| Bedienung | `Knopf`, `Feld`, `Auswahl`, `Reiter`, `Meldung` | Suche und Ansichten |
 
-### Textseite
+Jeder Baustein hat die Zustände normal, Hover, Fokus, aktiv und gesperrt. Eine interne Seite `/muster/` zeigt alle, sie wird nicht veröffentlicht.
 
-Kopfstreifen, Bereichsname, Titel, optional Einleitung, Text, Quellen, Nachbarn, Fußzeile. Das Menü ist oben als schmale Leiste erreichbar, am Handy unten wie auf der Bühne. Bei „Wahrheit“ zeigt ein kleiner Tierkreis, wo man steht.
+## 8. Dateistruktur
 
-## 7. Dateistruktur
+Mit `+` markiert ist, was noch kommt.
 
 ```
 menschenwissenschaft.de/
 ├── design/                       Entwürfe
 │   └── assets/                   Ebenen, layout.json, Schrift (wird direkt verwendet)
 ├── docs/plan.md
+├── public/favicon.svg
 ├── scripts/korpus.mjs            Werkliste aus Philos Leser übernehmen
 ├── src/
-│   ├── components/               Buehne, Korpus
+│   ├── components/
+│   │   ├── uebersicht/           Buehne
+│   │   ├── rahmen/               Kopfleiste, Punktliste, Marke, Zeichen, Pfeil
+│   │   ├── bereich/              Medaillons, Zeitleiste, Kreis, Evangelien
+│   │   └── Korpus.astro
+│   ├── ansichten/              + interaktive Ansichten, auch als MCP-App nutzbar
 │   ├── content/                  impuls/ stroemung/ wahrheit/ evangelium/ seiten/
 │   ├── data/
-│   │   ├── bereiche.ts           Menü, Punkte, Namen
+│   │   ├── bereiche.ts           Menü, Punkte, Unterseiten, Namen
 │   │   ├── buehne.ts             layout.json → Bilder und Positionen
+│   │   ├── motive.ts             kleines Motiv je Punkt
 │   │   └── korpus.json           erzeugt
-│   ├── layouts/                  Basis, Text
-│   ├── pages/                    index, [bereich]/index, [...pfad]
+│   ├── layouts/                  Basis, Anwendung, Text
+│   ├── pages/                    index, [bereich]/index, [...pfad], 404, suche (+), muster (+)
 │   ├── scripts/buehne.ts         Umschalten, Adresse
-│   ├── styles/                   tokens, basis, buehne, text
+│   ├── styles/                   tokens, basis, uebersicht, anwendung, bereich, text
 │   └── content.config.ts         Schema der Textköpfe
 ├── astro.config.mjs
 └── package.json
 ```
 
-Trennung: `content/` enthält, was du schreibst, `bereiche.ts`, was wie heißt, `layout.json`, wo es liegt, `tokens.css`, wie es aussieht. Das Schreiben erklärt die `README.md`.
+Trennung: `content/` enthält, was du schreibst, `bereiche.ts`, was wie heißt, `layout.json`, wo es im Bild liegt, `tokens.css`, wie es aussieht. Übersicht und Anwendung teilen nur `tokens.css`, `basis.css` und `bereiche.ts`. Das Schreiben erklärt die `README.md`.
 
-## 8. Technik
+## 9. Technik
 
 - **CSS:** eigenes CSS mit Tokens, kein Framework. Es gibt wenige, sehr eigene Bausteine.
-- **JavaScript:** ein kleines Skript für die Bühne, sonst nur die Suche auf ihrer Seite. Kein React.
+- **Seiten:** Jede Seite ist fertiges HTML mit eigener Adresse. Eine reine Ein-Seiten-App wäre schlechter auffindbar und ohne JavaScript leer.
+- **JavaScript:** ein kleines Skript für die Übersicht und die Suche auf ihrer Seite. Interaktive Ansichten werden als Astro-Inseln mit React geladen, nur dort, wo sie gebraucht werden. React deshalb, weil Philos Leser und seine MCP-App schon damit gebaut sind.
+- **Seitenwechsel:** normale Links, dazu sanfte Übergänge des Browsers (View Transitions), wo er sie kann.
 - **Bilder:** WebP aus `design/assets`. `<picture>` wählt das Format, sodass nur eines geladen wird.
 - **Suche:** Pagefind. Der Index entsteht beim Build und läuft im Browser.
 - **Sitemap, Canonical, Open Graph:** automatisch aus den Textköpfen.
-- **Philo:** Links zum Korpus und Installationsanleitung sind statischer Text. Die Seite selbst ruft keinen Philo-Dienst auf.
+- **Philo:** Zunächst führen Links zum Leser auf `lesen.ragxxx.com`. Sollen Texte später innerhalb der Anwendung erscheinen, ruft eine Ansicht die öffentliche Philo-API ab. Dafür muss ragrun die Domain freigeben (CORS), und die Datenschutzerklärung muss den Dienst nennen.
 
 ### Ziele
 
 | Ziel | Wert |
 |---|---|
-| Bilder im Ruhezustand | höchstens 500 KB am Handy (derzeit rund 920 KB) |
-| JavaScript auf der Bühne | höchstens 15 KB komprimiert |
+| Bilder der Übersicht im Ruhezustand | höchstens 500 KB am Handy (derzeit rund 920 KB) |
+| Bilder einer Textseite | höchstens 50 KB |
+| JavaScript auf Übersicht und Textseiten | höchstens 15 KB komprimiert |
 | Größtes Element sichtbar (LCP, mobil) | unter 2,5 s |
 | Layoutverschiebung (CLS) | unter 0,05 |
 | Barrierefreiheit | WCAG 2.2 AA |
@@ -229,10 +372,11 @@ Trennung: `content/` enthält, was du schreibst, `bereiche.ts`, was wie heißt, 
 ### Barrierefreiheit
 
 - Die Punkte sind eine Liste echter Links in sinnvoller Reihenfolge, der Strom z. B. chronologisch.
-- Das Menü ist mit Tastatur bedienbar, der aktive Bereich trägt `aria-current`.
-- Der Bereichswechsel wird Screenreadern angesagt.
+- Alle Menüs sind mit Tastatur bedienbar, der aktive Eintrag trägt `aria-current`.
+- Die Anwendung beginnt mit einem Sprunglink „Zum Inhalt“.
+- Der Bereichswechsel auf der Übersicht wird Screenreadern angesagt.
 - Die Bildebenen sind für Screenreader ausgeblendet, die Namen der Punkte stehen als Text da.
-- Bei 200 % Zoom bleibt alles bedienbar; die Bühne wechselt dann in den passenden Modus.
+- Bei 200 % Zoom bleibt alles bedienbar; Übersicht und Anwendung wechseln dann in den passenden Aufbau.
 
 ### Veröffentlichung
 
@@ -241,23 +385,35 @@ Trennung: `content/` enthält, was du schreibst, `bereiche.ts`, was wie heißt, 
 - Vor der Domain-Umstellung liegt die Seite unter einem Unterpfad von `github.io`. Alle Links nutzen deshalb den `base`-Wert aus der Konfiguration.
 - GitHub Pages erlaubt keine eigenen HTTP-Header. Für diese Seite ist das unkritisch.
 
-## 9. Recht und Transparenz
+## 10. Recht und Transparenz
 
 - Impressum und Datenschutzerklärung vor dem Start. Die Datenschutzerklärung nennt GitHub als Hoster, der Zugriffsdaten verarbeitet.
 - Keine Cookies, keine Statistik, keine fremden Einbettungen, daher voraussichtlich kein Cookie-Banner.
 - Philo von Freisinn erscheint mit fotorealistischem Porträt. Die Seite sagt deutlich, dass Philo eine KI ist.
 - Rechte an Buchumschlägen (Medaillon „Die Werke“) und an längeren Zitaten klären.
 
-## 10. Etappen
+## 11. Etappen
 
 | Etappe | Inhalt | Stand |
 |---|---|---|
-| **1 Leerseiten** | Gerüst, Bühne in allen Formaten, alle Textdateien, Textlayout | gebaut, wartet auf deine Durchsicht |
-| **2 Texte** | laufend; Typografie an den ersten zwei echten Texten feinstellen | offen |
-| **3 Philo** | Installationsanleitung je Programm, mit jedem Programm durchgespielt | offen |
-| **4 Feinschliff** | sanfte Bewegung der Ebenen, kleinere Handy-Bilder, Vorschaubild, Favicon | offen |
-| **5 Start** | Suche, Impressum, Datenschutz, automatische Tests, GitHub Pages, Domain | offen |
+| **1 Leerseiten** | Gerüst, Übersicht in allen Formaten, alle Textdateien, einfaches Textlayout | gebaut |
+| **2 Anwendung** | Rahmen, Designsystem, Schriften, Startseiten der Bereiche, neues Verhalten der Übersicht | gebaut, wartet auf deine Durchsicht |
+| **3 Texte** | laufend; Typografie an den ersten zwei echten Texten feinstellen | offen |
+| **4 Philo** | Installationsanleitung je Programm, mit jedem Programm durchgespielt | offen |
+| **5 Ansichten** | je Bereich, abgestimmt mit der jeweiligen MCP-App | offen, braucht deren Beschreibung |
+| **6 Feinschliff** | sanfte Bewegung der Ebenen, kleinere Handy-Bilder, Vorschaubild, Favicon | offen |
+| **7 Start** | Suche, Impressum, Datenschutz, automatische Tests, GitHub Pages, Domain | offen |
 
-## 11. Offene Fragen
+### Abweichungen beim Bau von Etappe 2
 
-1. Wie bekommt man ein Konto für das MCP (`https://philo.menschenwissenschaft.de/mcp`)?
+- An der Stelle der Suche steht in der Kopfleiste vorerst nur Philo. Die Suche kommt mit Etappe 7, vorher gäbe es nichts zu finden.
+- Logo, Favicon und die vier Zeichen der Handy-Leiste sind einfache, selbst gezeichnete Platzhalter, bis Assets da sind.
+- Die Seite `/muster/` und die Bausteine für Bedienung entstehen mit der ersten interaktiven Ansicht. Bisher verwendet sie keine Seite.
+- Überschriften der Anwendung haben feste Größen je Gerätebreite statt fließender.
+- Geprüft wird mit dem Skill Impeccable, installiert in `.claude/`. Sein einziger Einwand, der cremefarbene Grund, ist als bewusste Ausnahme eingetragen: Er stammt aus dem Bild.
+
+## 12. Offene Fragen
+
+1. Welche fünf MCP-Apps sind geplant, und welche gehört zu welchem Bereich? In den vorhandenen Plänen ist nur der Leser beschrieben.
+2. Sollen die Korpustexte auf `lesen.ragxxx.com` bleiben oder später innerhalb der Anwendung erscheinen? Vorschlag: erst verlinken, dann als erste Ansicht übernehmen.
+3. Wie bekommt man ein Konto für das MCP (`https://philo.menschenwissenschaft.de/mcp`)?

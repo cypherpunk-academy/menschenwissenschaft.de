@@ -1,0 +1,16 @@
+---
+import type { Bereich } from '../../data/bereiche';
+import { motiv } from '../../data/motive';
+interface Props { bereich: Bereich }
+const { bereich } = Astro.props;
+---
+<ul class="medaillons">
+  {bereich.punkte.map((p) => (
+    <li>
+      <a href={`/${bereich.id}/${p.slug}/`}><img src={motiv(bereich.id, p)} width="120" height="120" alt="" /><span>{p.schild}</span></a>
+      {p.unterseiten && (
+        <ul class="unterseiten">{p.unterseiten.map((u) => <li><a href={`/${bereich.id}/${p.slug}/${u.slug}/`}>{u.schild}</a></li>)}</ul>
+      )}
+    </li>
+  ))}
+</ul>

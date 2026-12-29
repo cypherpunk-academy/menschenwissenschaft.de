@@ -1,6 +1,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papier); color: var(--text); font-family: var(--schrift-text); }
-a { color: var(--tinte); }
+a { color: var(--tinte); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+::selection { background: var(--gold); color: var(--tinte); }
 :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 4px; }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Sanfter Übergang zwischen den Seiten, wo der Browser es kann */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 200ms; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

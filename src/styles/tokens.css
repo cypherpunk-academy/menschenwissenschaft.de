@@ -7,17 +7,26 @@
 :root {
   color-scheme: light;
   --papier: #f3eadf;
+  --papier-hell: #fbf6ee;
   --papier-warm: #fae1b8;
   --pfirsich: #fadbbc;
   --flieder: #dcd1d9;
   --tinte: #1b3468;
   --text: #2b2320;
+  --text-leise: #6b5d55;
+  --linie: #d9cbb8;
   --gold: #e5bb56;
   --gold-rand: #bf9746; /* nur für Zierrahmen, zu hell für Schrift */
   --gold-tief: #7d5a1c;
 
   --schrift-titel: 'Special Elite', 'Courier New', monospace;
-  --schrift-text: 'Source Serif 4 Variable', Georgia, serif;
+  --schrift-text: 'Lora Variable', Georgia, serif; /* eigene Texte */
+  --schrift-original: 'Cormorant Garamond Variable', Georgia, serif; /* Zitate und Werktitel, nie unter 20px */
+  --schrift-klein: 'Marcellus', Georgia, serif; /* Beschriftungen */
+
+  /* Akzent des Bereichs: Fläche und Strich, nie Schriftfarbe */
+  --akzent: var(--gold);
+  --akzent-zart: var(--papier-warm);
 
   --goldschatten: 0 4px 12px rgb(90 60 20 / 0.3);
   --wechsel: 600ms;
@@ -25,3 +34,9 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --wechsel: 0ms; }
 }
+
+[data-bereich='impuls'] { --akzent: #e66835; --akzent-zart: #f1d3c0; }
+[data-bereich='stroemung'] { --akzent: #3263ac; --akzent-zart: #d0d2d6; }
+[data-bereich='bewegung'] { --akzent: #6b4a5d; --akzent-zart: #dbcdc8; }
+[data-bereich='wahrheit'] { --akzent: #887cc1; --akzent-zart: #e0d6da; }
+[data-bereich='evangelium'] { --akzent: #fbda88; --akzent-zart: #f4e7cf; }

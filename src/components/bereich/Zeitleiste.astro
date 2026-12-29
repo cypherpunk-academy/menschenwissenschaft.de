@@ -1,0 +1,24 @@
+---
+import type { Bereich } from '../../data/bereiche';
+import { motiv } from '../../data/motive';
+interface Props { bereich: Bereich }
+const { bereich } = Astro.props;
+// Der Strom schwingt von Station zu Station, 96 Einheiten je Station
+const n = bereich.punkte.length;
+const x = (i: number) => (i % 2 ? 68 : 28);
+const strom = bereich.punkte.map((_, i) =>
+  i === 0 ? `M48 0 Q${x(0)} 16 ${x(0)} 48` : `C${x(i - 1)} ${i * 96} ${x(i)} ${i * 96} ${x(i)} ${i * 96 + 48}`,
+).join(' ') + ` Q${x(n - 1)} ${n * 96 - 16} 48 ${n * 96}`;
+---
+<div class="zeitleiste" style={`--stationen:${n}`}>
+  <svg viewBox={`0 0 96 ${n * 96}`} aria-hidden="true">
+    <path d={strom} stroke-width="22" opacity="0.18" /><path d={strom} stroke-width="10" opacity="0.35" /><path d={strom} stroke-width="3" />
+  </svg>
+  <ol>
+    {bereich.punkte.map((p, i) => (
+      <li style={`--x:${x(i)}px`}>
+        <a href={`/${bereich.id}/${p.slug}/`}><img src={motiv(bereich.id, p)} width="36" height="36" alt="" /><span>{p.schild}</span></a>
+      </li>
+    ))}
+  </ol>
+</div>

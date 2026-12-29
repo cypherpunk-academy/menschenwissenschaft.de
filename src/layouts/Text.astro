@@ -1,41 +1,43 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Basis from './Basis.astro';
+import type { MarkdownHeading } from 'astro';
+import Anwendung from './Anwendung.astro';
+import Pfeil from '../components/rahmen/Pfeil.astro';
+import Punktliste from '../components/rahmen/Punktliste.astro';
 import { bereiche } from '../data/bereiche';
-import streifen from '../../design/assets/formate/web-1920x1080/komplett-start.webp?url';
-import streifenStrom from '../../design/assets/formate/web-1920x1080/komplett-stroemung.webp?url';
-import streifenGold from '../../design/assets/formate/web-1920x1080/komplett-evangelium.webp?url';
+import { motiv } from '../data/motive';
 import '../styles/text.css';
 
-interface Props { eintrag: CollectionEntry<'texte'> }
-const { eintrag } = Astro.props;
+interface Props { eintrag: CollectionEntry<'texte'>; ueberschriften: MarkdownHeading[] }
+const { eintrag, ueberschriften } = Astro.props;
 const { titel, beschreibung, status, quellen } = eintrag.data;
-const [bereichId, slug] = eintrag.id.split('/');
+const [bereichId, slug, unterseite] = eintrag.id.split('/');
 const bereich = bereiche.find((b) => b.id === bereichId);
 const i = bereich?.punkte.findIndex((p) => p.slug === slug) ?? -1;
 const punkt = bereich?.punkte[i];
-const unterseite = eintrag.id.split('/').length > 2;
 const vor = bereich?.punkte[i - 1];
 const nach = bereich?.punkte[i + 1];
-const bild = { stroemung: streifenStrom, evangelium: streifenGold }[bereichId ?? ''] ?? streifen;
+const abschnitte = ueberschriften.filter((u) => u.depth === 2);
+const pfad = `/${eintrag.id.replace(/^seiten\//, '')}/`;
 ---
-<Basis titel={titel} beschreibung={beschreibung}>
-  <header class="kopf" style={`background-image:url(${bild})`}>
-    <a class="marke" href="/">Die Menschenwissenschaft</a>
-    <nav aria-label="Bereiche">
-      {bereiche.map((b) => (
-        <a href={`/${b.id}/`} aria-current={b.id === bereichId ? 'true' : undefined}>{b.name}</a>
-      ))}
-    </nav>
-  </header>
-  <main class="text">
+<Anwendung titel={titel} beschreibung={beschreibung} bereich={bereich}>
+  <article class="text">
     {bereich && (
-      <p class="pfad">
+      <nav class="brotkrumen" aria-label="Brotkrumen">
         <a href={`/${bereich.id}/`}>{bereich.name}</a>
-        {unterseite && punkt && <> · <a href={`/${bereich.id}/${punkt.slug}/`}>{punkt.schild}</a></>}
-      </p>
+        {unterseite && punkt && <a href={`/${bereich.id}/${punkt.slug}/`}>{punkt.schild}</a>}
+      </nav>
     )}
-    <h1>{titel}</h1>
+    <header class="textkopf">
+      {bereich && punkt && !unterseite && <img class="motiv" src={motiv(bereich.id, punkt)} alt="" />}
+      <h1>{titel}</h1>
+    </header>
+    {bereich && (
+      <details class="auswahl">
+        <summary>Alle Texte: {bereich.kurz}</summary>
+        <nav aria-label={bereich.name}><Punktliste bereich={bereich} pfad={pfad} /></nav>
+      </details>
+    )}
     {status === 'leer' && <p class="hinweis">Dieser Text wird noch geschrieben.</p>}
     <slot />
     {quellen.length > 0 && (
@@ -44,12 +46,17 @@ const bild = { stroemung: streifenStrom, evangelium: streifenGold }[bereichId ??
         <ol>{quellen.map((q) => <li>{q.url ? <a href={q.url}>{q.text}</a> : q.text}</li>)}</ol>
       </section>
     )}
-  </main>
-  {bereich && !unterseite && (
-    <nav class="nachbarn" aria-label={`Weitere Texte: ${bereich.name}`}>
-      {vor && <a class="vor" href={`/${bereich.id}/${vor.slug}/`}><small>Zurück</small>{vor.schild}</a>}
-      {nach && <a class="nach" href={`/${bereich.id}/${nach.slug}/`}><small>Weiter</small>{nach.schild}</a>}
+    {bereich && !unterseite && (
+      <nav class="nachbarn" aria-label="Vorheriger und nächster Text">
+        {vor && <a class="vor" href={`/${bereich.id}/${vor.slug}/`}><Pfeil nach="links" />{vor.schild}</a>}
+        {nach && <a class="nach" href={`/${bereich.id}/${nach.slug}/`}>{nach.schild}<Pfeil /></a>}
+      </nav>
+    )}
+  </article>
+  {abschnitte.length > 1 && (
+    <nav slot="rand" class="abschnitte" aria-label="Auf dieser Seite">
+      <p>Auf dieser Seite</p>
+      <ul>{abschnitte.map((u) => <li><a href={`#${u.slug}`}>{u.text}</a></li>)}</ul>
     </nav>
   )}
-  <footer class="fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
-</Basis>
+</Anwendung>

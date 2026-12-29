@@ -5,11 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:kommt-bald": "KOMMT_BALD=1 astro check && KOMMT_BALD=1 astro build",
     "preview": "astro preview",
     "korpus": "node scripts/korpus.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/lora": "^6.0.1",
+    "@fontsource/marcellus": "^6.0.0",
     "astro": "^7.5.4"
   },
   "devDependencies": {

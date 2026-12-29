@@ -1,0 +1,21 @@
+---
+import type { Bereich } from '../../data/bereiche';
+interface Props { bereich: Bereich; pfad: string }
+const { bereich, pfad } = Astro.props;
+const aktuell = (url: string) => (pfad === url ? 'page' : pfad.startsWith(url) ? 'true' : undefined);
+---
+<ul class="punktliste">
+  {bereich.punkte.map((p) => {
+    const url = `/${bereich.id}/${p.slug}/`;
+    return (
+      <li>
+        <a href={url} aria-current={aktuell(url)}>{p.schild}</a>
+        {p.unterseiten && pfad.startsWith(url) && (
+          <ul>
+            {p.unterseiten.map((u) => <li><a href={`${url}${u.slug}/`} aria-current={aktuell(`${url}${u.slug}/`)}>{u.schild}</a></li>)}
+          </ul>
+        )}
+      </li>
+    );
+  })}
+</ul>

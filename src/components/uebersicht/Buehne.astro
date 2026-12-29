@@ -1,17 +1,16 @@
 ---
-import { bereiche } from '../data/bereiche';
-import { ebenen, himmel, buehnenCss } from '../data/buehne';
+import { bereiche } from '../../data/bereiche';
+import Pfeil from '../rahmen/Pfeil.astro';
+import { ebenen, himmel, buehnenCss } from '../../data/buehne';
 
-interface Props { zustand: 'start' | (typeof bereiche)[number]['id'] }
-const { zustand } = Astro.props;
 const klassen = (z: string[]) => z.map((n) => `z-${n}`).join(' ');
 /** Halbkreis um das Medaillon (viewBox 300, Medaillon-Radius 88), auf dem der Name läuft */
 const bogen = (seite: 'oben' | 'unten') =>
   seite === 'oben' ? 'M 50 150 A 100 100 0 1 1 250 150' : 'M 34 150 A 116 116 0 0 0 266 150';
 ---
 <style is:inline set:html={buehnenCss}></style>
-<main class="szene" data-zustand={zustand}>
-  <h1 class="nur-vorlesen" aria-live="polite">{bereiche.find((b) => b.id === zustand)?.name ?? 'Die Menschenwissenschaft'}</h1>
+<main class="szene" data-zustand="start">
+  <h1 class="nur-vorlesen" aria-live="polite">Die Menschenwissenschaft</h1>
 
   <div class="himmel" aria-hidden="true">
     {himmel.map((e) => (
@@ -28,7 +27,7 @@ const bogen = (seite: 'oben' | 'unten') =>
       {ebenen.map((e) => (
         <picture id={`e-${e.id}`} class:list={['ebene', `g-${e.gruppe}`, klassen(e.zustaende)]}>
           {e.quellen.map((q) => <source media={q.media} srcset={q.srcset} />)}
-          <img src={e.src} srcset={e.srcset} sizes="100vw" alt="" fetchpriority={e.zustaende.includes(zustand) ? 'auto' : 'low'} />
+          <img src={e.src} srcset={e.srcset} sizes="100vw" alt="" fetchpriority={e.zustaende.includes('start') ? 'auto' : 'low'} />
         </picture>
       ))}
     </div>
@@ -58,12 +57,12 @@ const bogen = (seite: 'oben' | 'unten') =>
 
   <nav class="menue" aria-label="Bereiche">
     {bereiche.map((b) => (
-      <a href={`/${b.id}/`} data-bereich={b.id} aria-current={b.id === zustand ? 'page' : undefined}>{b.name}</a>
+      <a href={`/${b.id}/`} data-bereich={b.id}><span class="name">{b.name}</span><span class="oeffnen">öffnen <Pfeil /></span></a>
     ))}
   </nav>
   </div>
 </main>
 
 <script>
-  import '../scripts/buehne';
+  import '../../scripts/buehne';
 </script>

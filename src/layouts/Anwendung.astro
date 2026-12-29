@@ -1,0 +1,28 @@
+---
+/** Rahmen aller Seiten hinter der Übersicht: Kopfleiste, Punkte des Bereichs, Inhalt, Fußzeile */
+import Basis from './Basis.astro';
+import Kopfleiste from '../components/rahmen/Kopfleiste.astro';
+import Punktliste from '../components/rahmen/Punktliste.astro';
+import type { Bereich } from '../data/bereiche';
+import '../styles/anwendung.css';
+
+interface Props { titel: string; beschreibung?: string; bereich?: Bereich }
+const { titel, beschreibung, bereich } = Astro.props;
+const pfad = Astro.url.pathname.replace(/\/?$/, '/');
+const start = bereich && pfad === `/${bereich.id}/`;
+---
+<Basis titel={titel} beschreibung={beschreibung} bereich={bereich?.id}>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <Kopfleiste bereich={bereich} pfad={pfad} />
+  <div class:list={['anwendung', { 'mit-spalte': bereich }]}>
+    {bereich && (
+      <nav class="seitenspalte" aria-label={bereich.name}>
+        <a class="bereichsname" href={`/${bereich.id}/`} aria-current={start ? 'page' : undefined}>{bereich.name}</a>
+        <Punktliste bereich={bereich} pfad={pfad} />
+      </nav>
+    )}
+    <main id="inhalt" tabindex="-1"><slot /></main>
+    <slot name="rand" />
+  </div>
+  <footer class="fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
+</Basis>

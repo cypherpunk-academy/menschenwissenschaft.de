@@ -1,0 +1,108 @@
+.kommt-bald {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fbe7c4 0%, transparent 55%),
+    var(--papier);
+  color: var(--tinte);
+}
+
+.kommt-bald-bild {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: max(12px, env(safe-area-inset-top)) 12px 0;
+}
+
+.kommt-bald-bild img {
+  display: block;
+  width: min(100%, 1280px);
+  height: auto;
+  max-height: calc(100svh - 7.5rem);
+  object-fit: contain;
+}
+
+.kommt-bald-fuss {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.kommt-bald-fuss p {
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  letter-spacing: 0.08em;
+  color: var(--tinte);
+}
+
+.kommt-bald-fuss nav {
+  display: flex;
+  gap: 20px;
+  font-family: var(--schrift-klein);
+  font-size: 0.95rem;
+}
+
+.kommt-bald-fuss a {
+  color: var(--tinte);
+}
+
+@media (max-width: 700px) {
+  .kommt-bald {
+    align-content: center;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+
+  .kommt-bald-bild img {
+    max-height: none;
+  }
+}
+
+.schlicht {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--papier);
+  color: var(--text);
+}
+
+.schlicht header,
+.schlicht footer {
+  padding: 16px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left));
+}
+
+.schlicht header a,
+.schlicht footer a {
+  font-family: var(--schrift-klein);
+  color: var(--tinte);
+}
+
+.schlicht main {
+  width: min(40rem, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 12px 0 48px;
+}
+
+.schlicht h1 {
+  margin: 0 0 1rem;
+  font-family: var(--schrift-titel);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--tinte);
+}
+
+.schlicht p,
+.schlicht li {
+  font-family: var(--schrift-text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.schlicht footer {
+  display: flex;
+  gap: 20px;
+}

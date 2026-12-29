@@ -12,11 +12,14 @@ export interface Punkt {
   ziel: string;
   ebene?: string;
   bogen?: { seite: 'oben' | 'unten'; winkel: number };
+  unterseiten?: { slug: string; schild: string }[];
 }
 
 export interface Bereich {
   id: 'impuls' | 'stroemung' | 'wahrheit' | 'evangelium';
   name: string;
+  /** ohne Artikel, für die Leisten der Anwendung */
+  kurz: string;
   punkte: Punkt[];
 }
 
@@ -25,11 +28,13 @@ export const bereiche: Bereich[] = [
   {
     id: 'impuls',
     name: 'Der Impuls',
+    kurz: 'Impuls',
     punkte: [
       { slug: 'die-werke', schild: 'Die Werke', ziel: 'medaillon-werke', bogen: { seite: 'oben', winkel: -8 } },
       { slug: 'die-kernpunkte', schild: 'Die Kernpunkte', ziel: 'medaillon-kernpunkte', bogen: { seite: 'oben', winkel: 0 } },
       { slug: 'soziale-gesundheit', schild: 'Soziale Gesundheit', ziel: 'medaillon-gesundheit', bogen: { seite: 'oben', winkel: 8 } },
-      { slug: 'philo-von-freisinn', schild: 'Philo von Freisinn', ziel: 'medaillon-philo', bogen: { seite: 'unten', winkel: -28 } },
+      { slug: 'philo-von-freisinn', schild: 'Philo von Freisinn', ziel: 'medaillon-philo', bogen: { seite: 'unten', winkel: -28 },
+        unterseiten: [{ slug: 'korpus', schild: 'Das Korpus' }, { slug: 'installation', schild: 'Philo installieren' }] },
       { slug: 'die-philosophie-der-freiheit', schild: 'Die Philosophie der Freiheit', ziel: 'medaillon-freiheit', bogen: { seite: 'unten', winkel: 0 } },
       { slug: 'erneuerung-des-sozialen', schild: 'Erneuerung des Sozialen', ziel: 'medaillon-erneuerung', bogen: { seite: 'unten', winkel: 34 } },
     ],
@@ -37,6 +42,7 @@ export const bereiche: Bereich[] = [
   {
     id: 'stroemung',
     name: 'Die Strömung',
+    kurz: 'Strömung',
     punkte: [
       { slug: 'parsifal', schild: 'Parsifal', ziel: 'kugel-01', ebene: 'schild-parsifal' },
       { slug: 'johanna-von-orleans', schild: 'Johanna von Orléans', ziel: 'kugel-02', ebene: 'schild-johanna' },
@@ -50,6 +56,7 @@ export const bereiche: Bereich[] = [
   {
     id: 'wahrheit',
     name: 'Die Wahrheit',
+    kurz: 'Wahrheit',
     punkte: [
       { slug: 'idealismus', schild: 'Idealismus', ziel: 'zeichen-widder' },
       { slug: 'rationalismus', schild: 'Rationalismus', ziel: 'zeichen-stier' },
@@ -68,6 +75,7 @@ export const bereiche: Bereich[] = [
   {
     id: 'evangelium',
     name: 'Das Evangelium',
+    kurz: 'Evangelium',
     punkte: [
       { slug: 'matthaeus', schild: 'nach Matthäus', ziel: 'zeichen-wassermann', ebene: 'schild-matthaeus' },
       { slug: 'markus', schild: 'nach Markus', ziel: 'zeichen-loewe', ebene: 'schild-markus' },

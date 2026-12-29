@@ -50,9 +50,11 @@
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 .menue a {
-  display: flex; align-items: center; min-height: max(44px, 2.36em); padding: 0.2em 1.2em 0; color: var(--text);
-  font-family: var(--schrift-titel); text-decoration: none; white-space: nowrap;
+  display: flex; flex-direction: column; justify-content: center; min-height: max(44px, 2.36em); padding: 0.2em 1.2em 0; color: var(--text);
+  font-family: var(--schrift-titel); line-height: 1.15; text-decoration: none; white-space: nowrap;
 }
+.oeffnen { display: none; align-items: center; gap: 0.3em; font: max(12px, 0.7em)/1.2 var(--schrift-klein); }
+.menue a[aria-current] .oeffnen { display: flex; }
 .menue a + a { border-top: 1px solid rgb(191 151 70 / 0.35); }
 .menue a:hover { background: rgb(229 187 86 / 0.35); }
 .menue a[aria-current] { background: linear-gradient(#efd07e, #dcab3f); }
@@ -70,7 +72,7 @@
   .bogen text { font-size: 23px; }
   .punkt-wahrheit .schild { font-size: 14px; }
   .menue { flex-direction: row; font-size: 18px; }
-  .menue a { flex: auto; justify-content: center; padding-inline: 8px; min-height: 52px; }
+  .menue a { flex: auto; align-items: center; padding-inline: 8px; min-height: 52px; }
   .menue a + a { border-top: 0; border-left: 1px solid rgb(191 151 70 / 0.35); }
 }
 /* Handy hochkant: Bühne in voller Breite, Menü als festes Feld am unteren Rand */
@@ -80,7 +82,7 @@
     position: fixed; inset: auto 8px calc(8px + env(safe-area-inset-bottom)); width: auto; transform: none;
     display: grid; grid-template-columns: 1fr 1fr; font-size: 16px;
   }
-  .menue a { justify-content: center; padding-inline: 4px; }
+  .menue a { align-items: center; padding-inline: 4px; }
   .menue a:nth-child(2) { border-top: 0; }
   .menue a:nth-child(even) { border-left: 1px solid rgb(191 151 70 / 0.35); }
 }
